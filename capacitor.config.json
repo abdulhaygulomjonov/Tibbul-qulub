@@ -1,0 +1,8 @@
+{
+  "appId": "uz.nafstarbiyasi.app",
+  "appName": "Nafs tarbiyasi",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#0A2E22" },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
