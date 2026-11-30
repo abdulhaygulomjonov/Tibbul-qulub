@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "quotes": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      "$id": {
+        ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 1500 && newData.child('o').isNumber()"
+      }
+    },
+    "authors": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      "$id": {
+        ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 100"
+      }
+    }
+  }
+}
