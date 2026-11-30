@@ -1,6 +1,6 @@
 {
   "appId": "uz.nafstarbiyasi.app",
-  "appName": "Nafs tarbiyasi",
+  "appName": "Tibbul qulub",
   "webDir": "www",
   "server": { "androidScheme": "https" },
   "android": { "backgroundColor": "#0A2E22" },
