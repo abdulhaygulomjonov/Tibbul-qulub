@@ -52,3 +52,27 @@ Egasi sifatida kirilgach ilova bazani tekshiradi: bo‘lim yo‘q bo‘lsa, ilov
 bo‘limlar bazaga o‘zi yuklanadi (`meta/seed` belgisi qo‘yiladi, qayta yuklamaydi).
 Yuklangach `index.html` ichidagi `SEED-START … SEED-END` blokini o‘chirib tashlash mumkin.
 **Qoidalarni yangilab Publish qiling** (`sections`, `sid`, `meta/seed` qo‘shilgan).
+
+## Muslim lifestyle bo‘limlari (Iymon, Islom, Ehson, Qur’on, Sunnat, Mutolaa)
+
+Bosh sahifada «Bo‘limlar» kartalari chiqadi. Karta → ichki bo‘lim → yozuv. Bu yozuvlar **kitob
+maqolalaridan alohida** ko‘rinadi (kitob menyusiga aralashmaydi), lekin ular ham oddiy maqola:
+*Maqolalarni boshqarish* orqali tahrirlanadi, ko‘chiriladi, o‘chiriladi. Maqolani o‘qiyotganda
+ega uchun «Tahrirlash» tugmasi chiqadi.
+
+**Bir martalik ko‘chirish**
+
+1. Firebase Console → Realtime Database → *Rules* → yangi `firebase-rules.json` ni qo‘yib *Publish*
+   (`meta/mlseed` qo‘shilgan).
+2. Yangi `index.html` ni GitHub'ga yuklang, APK'ni yig‘ing va o‘rnating.
+3. Ilovada ega sifatida kiring → *Ega paneli* → **Muslim lifestyle bo‘limlari → Ma’lumotlarni ko‘chirish**.
+
+Ko‘chirish takror nusxa yaratmaydi: har yozuvning ID'si qat’iy (`ml-…`), bazada bor yozuvga tegilmaydi,
+faqat yo‘qlari qo‘shiladi. Ikki marta bossangiz ham «Hammasi allaqachon bazada» deydi.
+Yuklangach `index.html` oxiridagi `<script id="mlSeed">` blokini o‘chirib tashlash mumkin
+(ilova hajmi ~470 KB kamayadi), ma’lumot bazada qoladi.
+
+**Yozuv belgilari** (Muslim lifestyle bilan bir xil): `**qalin**`, `==belgilash==`, `__tagiga chizish__`,
+`~~qiya~~`, `%%chizilgan%%`, `{{r|qizil}}` (`r g b o p` ranglari), `> iqtibos`, `## sarlavha`.
+
+**Bilishingiz kerak:** qidiruv hozircha faqat kitob maqolalarida ishlaydi.

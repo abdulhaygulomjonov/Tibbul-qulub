@@ -87,6 +87,9 @@
       },
       "seed": {
         ".validate": "newData.isNumber()"
+      },
+      "mlseed": {
+        ".validate": "newData.isNumber()"
       }
     },
     "sections": {
