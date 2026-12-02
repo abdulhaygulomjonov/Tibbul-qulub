@@ -39,6 +39,9 @@
         },
         "$other": {
           ".validate": false
+        },
+        "sid": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
         }
       }
     },
@@ -67,6 +70,9 @@
         },
         "$other": {
           ".validate": false
+        },
+        "sid": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
         }
       }
     },
@@ -78,6 +84,28 @@
       },
       "$other": {
         ".validate": false
+      },
+      "seed": {
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "sections": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      "$id": {
+        ".validate": "newData.hasChildren(['n','o']) && newData.child('n').isString() && newData.child('n').val().length <= 60 && newData.child('o').isNumber()",
+        "n": {
+          ".validate": "newData.isString()"
+        },
+        "o": {
+          ".validate": "newData.isNumber()"
+        },
+        "p": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }

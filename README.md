@@ -39,3 +39,16 @@ Yozish qoidalari: `## Sarlavha`, `> iqtibos`, `> — manba`, `- ro‘yxat`, `1. 
 ## Tavsiya
 
 Firebase Console → Realtime Database → *Backups* bo‘limida kunlik zaxira nusxani yoqing.
+
+## Bo‘lim ichida bo‘lim
+
+*Maqolalarni boshqarish* → **Bo‘limlar** yorlig‘i: **+ Bo‘lim**, har bir bo‘limda **+ Ichki bo‘lim**,
+↑ ↓, *Tahrirlash* (nomi va qaysi bo‘lim ichida turishi), *O‘chirish* (ichi bo‘sh bo‘lsagina).
+Maqola shaklida bo‘lim ro‘yxatdan tanlanadi. O‘quvchiga bo‘limlar ichma-ich sarlavha bo‘lib ko‘rinadi.
+
+## Birinchi ishga tushish (bir martalik avtomatik yuklash)
+
+Egasi sifatida kirilgach ilova bazani tekshiradi: bo‘lim yo‘q bo‘lsa, ilovadagi mavjud maqolalar va
+bo‘limlar bazaga o‘zi yuklanadi (`meta/seed` belgisi qo‘yiladi, qayta yuklamaydi).
+Yuklangach `index.html` ichidagi `SEED-START … SEED-END` blokini o‘chirib tashlash mumkin.
+**Qoidalarni yangilab Publish qiling** (`sections`, `sid`, `meta/seed` qo‘shilgan).
