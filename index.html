@@ -282,6 +282,22 @@ article .mdx h4{border:0;padding:0;margin:2px 0 0;font:700 1.12rem/1.35 Alegreya
 .mdx a{color:var(--gtx);word-break:break-all}
 .mdx-only{display:flex;gap:10px;align-items:flex-start;background:var(--mint);border-left-color:var(--green)}
 .mdx-only p{margin:2px 0 0;font:700 1.08rem/1.5 Alegreya,Georgia,serif;color:var(--gtx)}
+#arM[hidden],#arUp[hidden]{display:none!important}
+#arM{position:fixed;inset:0;z-index:55;background:var(--bg);color:var(--ink);overflow:auto}
+#arM .w{max-width:760px;margin:auto;padding:0 14px 40px}
+#arM h2{font-size:1.8rem;margin:0;flex:1}
+#arM .g{background:none;color:var(--atx,var(--green));border:1.5px solid var(--line2);border-radius:10px;padding:6px 14px;font-size:.88rem}
+#arM .g:disabled{opacity:.35}
+#arM .qp-f button:not(.g){background:var(--accent,var(--deep));color:#fff;border:0;border-radius:10px;padding:8px 16px}
+#arM .qp-f select{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px}
+#arM .qp-f .r{flex-wrap:wrap}#arM .qp-f .r button{white-space:nowrap}
+#arC{min-height:280px;line-height:1.5}
+#arM .ar-h{font-size:.85rem;color:var(--soft)}#arM .ar-h summary{cursor:pointer}#arM .ar-h p{margin:6px 0 0;line-height:1.7}
+.ar-b{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:999px;font:600 .72rem Figtree,sans-serif;background:var(--mint);color:var(--gtx,var(--green))}
+.ar-b.d{background:var(--chip);color:var(--atx,var(--red))}
+#arPrev{border:1.5px solid var(--line2);border-radius:14px;padding:6px 14px 14px;background:var(--bg);max-height:60vh;overflow:auto}
+#arUp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:var(--deep);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;font-size:.9rem;box-shadow:0 6px 24px #0006}
+#arUp button{background:#E6C778;color:#0A2E22;border:0;border-radius:999px;padding:7px 16px;font-weight:600}
 </style>
 </head>
 <body>
@@ -376,8 +392,8 @@ article .mdx h4{border:0;padding:0;margin:2px 0 0;font:700 1.12rem/1.35 Alegreya
 (window.ART=window.ART||[]).push("<article data-t=\"Kundalik amallar\" data-g=\"nafs\" data-s=\"Tazkiya va axloq\">\n<h2>Kundalik amallar<\/h2>\n<p class=\"mdx-sub\">Har kuni bajariladigan nafl amallar ro‘yxati<\/p>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">1<\/span><p>Ishroq namozi<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">2<\/span><p>Zuho namozi<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">3<\/span><p>Voqea surasi tilovati<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">4<\/span><p>Saharlik va ro‘za<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">5<\/span><p>Masjidda, xufton namozidan so‘ng 4 rakat namoz o‘qish (Musnad, 177 - Abu Hanifa r.a)<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">6<\/span><p>Mulk surasi tilovati (Termiziy rivoyati)<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">7<\/span><p>Avvobin namozi (Sajda surasi, 16)<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">8<\/span><p>Ehson qilish (Oli Imron surasi, 134 &amp; Zaariyaat surasi, 16)<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">9<\/span><p>Qiyomul layl (Isro, 79 &amp; Zaariyaat surasi, 17)<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">10<\/span><p>Astag‘firulloohal 'aziym allazii la ilaha illa huvaal Xayyaal Qoyyuuma va atuubu ilayhi (Zaariyaat surasi, 18)<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">11<\/span><p>Qur’on tilovati<\/p><\/div>\n<div class=\"mdx mdx-only\"><span class=\"mdx-n\">12<\/span><p>Vitr namozi<\/p><\/div>\n<\/article>");
 </script>
 <script>
-(function(){var P=document.querySelector('.pager');(window.ART||[]).forEach(function(s){P.insertAdjacentHTML('beforebegin',s+'\n')});window.ART=null})();
-const all=[...document.querySelectorAll('article')],$=i=>document.getElementById(i),names={home:'Tibbul qulub',nafs:'Tibbul qulub'};let g='home',n=0;
+(function(){var P=document.querySelector('.pager');window.__ART0=(window.ART||[]).slice();(window.ART||[]).forEach(function(s){P.insertAdjacentHTML('beforebegin',s+'\n')});window.ART=null})();
+let all=[...document.querySelectorAll('article')];const $=i=>document.getElementById(i),names={home:'Tibbul qulub',nafs:'Tibbul qulub'};let g='home',n=0;
 const list=()=>all.filter(a=>a.dataset.g===g);
 function menu(o){document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)}
 function btn(text,fn,cur){const b=document.createElement('button');b.textContent=text;b.onclick=fn;if(cur)b.setAttribute('aria-current','page');$('nav').append(b)}
@@ -387,7 +403,8 @@ btn('Bosh sahifa',()=>show('home'),g==='home');
 {let sec='';all.filter(a=>a.dataset.g==='nafs').forEach((a,k)=>{if(a.dataset.s&&a.dataset.s!==sec){sec=a.dataset.s;const h=document.createElement('h4');h.textContent=sec;$('nav').append(h)}btn(a.dataset.t,()=>show('nafs',k),g==='nafs'&&k===i)})}
 document.querySelector('.pager').hidden=g==='home';
 $('prev').disabled=i===0;$('next').disabled=i===L.length-1;menu(false);scrollTo(0,0);const c=$('nav').querySelector('[aria-current]');if(c)c.scrollIntoView({block:'nearest'});scrollTo(0,0)}
-{let sec='',box;all.filter(a=>a.dataset.g==='nafs').forEach((a,k)=>{if(a.dataset.s&&a.dataset.s!==sec){sec=a.dataset.s;const h=document.createElement('h4');h.textContent=sec;box=document.createElement('div');$('toc').append(h,box)}const b=document.createElement('button');b.textContent=a.dataset.t;b.onclick=()=>show('nafs',k);box.append(b)})}
+function buildToc(){const T=$('toc');T.replaceChildren();let sec='',box;all.filter(a=>a.dataset.g==='nafs').forEach((a,k)=>{if(a.dataset.s&&a.dataset.s!==sec){sec=a.dataset.s;const h=document.createElement('h4');h.textContent=sec;box=document.createElement('div');T.append(h,box)}const b=document.createElement('button');b.textContent=a.dataset.t;b.onclick=()=>show('nafs',k);box.append(b)})}buildToc();
+window.__setArticles=function(strs){const P=document.querySelector('.pager'),L=list(),cur=g==='nafs'&&L[n]?L[n].dataset.t:null,sy=scrollY;document.querySelectorAll('main>article[data-g="nafs"]').forEach(a=>a.remove());strs.forEach(x=>P.insertAdjacentHTML('beforebegin',x+'\n'));all=[...document.querySelectorAll('main>article')];buildToc();if(g==='nafs'){const k=cur?all.filter(a=>a.dataset.g==='nafs').findIndex(a=>a.dataset.t===cur):-1;show('nafs',k<0?0:k);if(k>=0)scrollTo(0,sy)}else show(g,0)};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 $('menu').onclick=()=>menu(!document.body.classList.contains('open'));$('shade').onclick=()=>menu(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
@@ -574,8 +591,23 @@ if(L!=='uz')tTree(document.body);
 <div class="pc" id="pgC"></div><input id="pgS" type="search" placeholder="Qidirish…">
 <div class="qp-f" id="pgLog" hidden><input id="qpEm" type="email" placeholder="Email" autocomplete="username"><input id="qpPw" type="password" placeholder="Parol" autocomplete="current-password"><div class="r"><button type="button" id="qpGo">Kirish</button><button type="button" class="g" id="qpNo">Bekor</button></div></div>
 <div class="qp-f" id="pgAd" hidden><h4>Iqtibos qo‘shish</h4><textarea id="qpT" maxlength="1500" placeholder="Iqtibos matni (arabcha ham bo‘ladi)"></textarea><input id="qpA" list="qpDl" maxlength="100" placeholder="Muallif (masalan: Husaynxon Yahyo Abdulmajid)"><datalist id="qpDl"></datalist><div class="r"><button type="button" id="qpSv">Qo‘shish</button><button type="button" class="g" id="qpCn" hidden>Bekor</button></div>
-<h4>Muallif rasmi</h4><input id="qpAn" maxlength="100" placeholder="Muallif ismi (yuqoridagi bilan bir xil)"><input id="qpAp" maxlength="300" placeholder="Rasm yo‘li: avatars/husaynxon.jpg"><div class="r"><button type="button" id="qpAs">Muallifni saqlash</button></div></div>
+<h4>Muallif rasmi</h4><input id="qpAn" maxlength="100" placeholder="Muallif ismi (yuqoridagi bilan bir xil)"><input id="qpAp" maxlength="300" placeholder="Rasm yo‘li: avatars/husaynxon.jpg"><div class="r"><button type="button" id="qpAs">Muallifni saqlash</button></div>
+<h4>Maqolalar</h4><div class="r"><button type="button" id="arOpen">Maqolalarni boshqarish</button></div></div>
 <div class="qp-msg" id="pgM"></div><div id="pgL"></div></div></div>
+<div id="arM" hidden role="dialog" aria-label="Maqolalar"><div class="w">
+<div class="ph"><button type="button" class="rb" id="arB" aria-label="Orqaga"></button><h2>Maqolalar</h2><button type="button" class="g" id="arNew">+ Yangi</button></div>
+<div class="qp-msg" id="arMsg"></div>
+<div class="qp-f" id="arSeed" hidden><h4>Birinchi sozlash</h4><div class="qp-s">Bazada hali maqola yo‘q. Ilovadagi mavjud maqolalarni bir marta bazaga ko‘chiring, shundan keyin ularni shu yerdan tahrirlaysiz.</div><div class="r"><button type="button" id="arSeedB">Mavjud maqolalarni bazaga ko‘chirish</button></div></div>
+<div class="qp-f" id="arF" hidden><h4 id="arFh">Yangi maqola</h4>
+<input id="arT" maxlength="200" placeholder="Sarlavha">
+<input id="arS" list="arDl" maxlength="100" placeholder="Bo‘lim (masalan: Ilm)"><datalist id="arDl"></datalist>
+<select id="arMode" aria-label="Format"><option value="m">Oddiy yozuv (tavsiya etiladi)</option><option value="h">HTML</option></select>
+<textarea id="arC" placeholder="Maqola matni…"></textarea>
+<details class="ar-h"><summary>Yozish qoidalari</summary><p>## Sarlavha · ### Kichik sarlavha<br>&gt; iqtibos (oyat, hadis) · &gt; — manba<br>- ro‘yxat · 1. raqamli ro‘yxat<br>**qalin** · *kursiv* · [havola](https://…)<br>Arabcha qatorlar avtomatik o‘ng tomondan yoziladi. Bo‘sh qator — yangi abzats.</p></details>
+<div class="r"><button type="button" class="g" id="arPv">Ko‘rish</button><button type="button" class="g" id="arDr">Qoralama</button><button type="button" id="arPb">E’lon qilish</button><button type="button" class="g" id="arCn">Bekor</button></div>
+<div id="arPrev" hidden></div></div>
+<div id="arL"></div></div></div>
+<div id="arUp" hidden role="status"><span>Yangi maqolalar mavjud</span><button type="button" id="arUpB">Yangilash</button></div>
 <div id="qpTs" hidden></div>
 <script>
 (function(){
@@ -600,7 +632,7 @@ function cp(q){var x=q.t+(q.a?'\n— '+q.a:'');(navigator.clipboard?navigator.cl
 function sh(q){if(navigator.share)navigator.share({text:q.t+(q.a?'\n— '+q.a:'')}).catch(function(){});else cp(q)}
 function tf(id){var i=fav.indexOf(id);if(i<0)fav.push(id);else fav.splice(i,1);sv('qp-fav',fav)}
 /* ---- Firebase ---- */
-function saveAu(a){AU=a;if(a)sv('qp-auth',a);else try{localStorage.removeItem('qp-auth')}catch(e){}ui()}
+function saveAu(a){AU=a;if(!a&&window.__arClose)window.__arClose();if(a)sv('qp-auth',a);else try{localStorage.removeItem('qp-auth')}catch(e){}ui()}
 function post(u,o){return fetch(u,{method:'POST',headers:{'Content-Type':o.c},body:o.b}).then(function(r){return r.json()})}
 function token(){
  if(!AU)return Promise.reject(new Error('login'));
@@ -699,6 +731,133 @@ $('qpAs').onclick=function(){
  var n=$('qpAn').value.trim(),p=$('qpAp').value.trim();if(!n){msg('Muallif ismini yozing');return}
  var a=aut(n);msg('Saqlanmoqda…');
  api('PUT','authors/'+(a?a.id:slug(n)),{n:n,p:p,o:a&&a.o?a.o:Date.now()}).then(function(){msg('Saqlandi');$('qpAn').value=$('qpAp').value='';load()}).catch(err)};
+/* ---- Maqolalar (CMS): bazadan o‘qish, keshlash, tahrirlash ---- */
+var ART_K='art-cache',AL={pub:{},dr:{}},pend=null,aed=null,AT;
+var BADT={SCRIPT:1,STYLE:1,IFRAME:1,OBJECT:1,EMBED:1,LINK:1,META:1,SVG:1,MATH:1,FORM:1,INPUT:1,BUTTON:1,TEXTAREA:1,SELECT:1,IMG:1,VIDEO:1,AUDIO:1,BASE:1,TEMPLATE:1,NOSCRIPT:1};
+var OKT={P:1,I:1,B:1,EM:1,STRONG:1,U:1,BR:1,CITE:1,H2:1,H3:1,H4:1,OL:1,UL:1,LI:1,DIV:1,SPAN:1,A:1,BLOCKQUOTE:1,SUP:1,SUB:1,SMALL:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1};
+var OKA={'class':1,lang:1,dir:1,start:1,href:1,target:1,rel:1,colspan:1,rowspan:1};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+/* xavfsizlik filtri: faqat ruxsat etilgan teg va atributlar qoladi (XSS himoyasi) */
+function clean(h){
+ var t=document.createElement('template');t.innerHTML=h;
+ (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+  if(c.nodeType===3)return;
+  if(c.nodeType!==1){n.removeChild(c);return}
+  var nm=c.nodeName;
+  if(BADT[nm]){n.removeChild(c);return}
+  if(!OKT[nm]){walk(c);while(c.firstChild)n.insertBefore(c.firstChild,c);n.removeChild(c);return}
+  Array.prototype.slice.call(c.attributes).forEach(function(a){var k=a.name.toLowerCase(),v=a.value;
+   if(!OKA[k]||(k==='href'&&!/^\s*(https?:|mailto:|tel:|#)/i.test(v))||(k==='target'&&v!=='_blank'))c.removeAttribute(a.name)});
+  if(nm==='A')c.setAttribute('rel','noopener noreferrer');
+  walk(c)})})(t.content);
+ return t.innerHTML}
+/* oddiy yozuv (Markdown): ## sarlavha, > iqtibos, - ro‘yxat, **qalin**, *kursiv* */
+function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+?)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}
+function isAr(s){var a=(s.match(/[\u0600-\u06FF]/g)||[]).length,l=(s.match(/[A-Za-z\u0400-\u04FF\u0600-\u06FF]/g)||[]).length;return a>0&&a>=l/2}
+function para(s){return '<p'+(isAr(s)?' class="ar" lang="ar"':'')+'>'+inl(s).replace(/\n/g,'<br>')+'</p>'}
+function md(src){
+ var ls=src.replace(/\r/g,'').split('\n'),o=[],buf=[],mode='';
+ function end(){
+  if(buf.length){
+   if(mode==='q')o.push('<blockquote>'+buf.filter(Boolean).map(function(x){return /^—\s/.test(x)?'<cite>'+inl(x.replace(/^—\s*/,''))+'</cite>':para(x)}).join('')+'</blockquote>');
+   else if(mode==='u'||mode==='o')o.push('<'+mode+'l>'+buf.map(function(x){return '<li>'+inl(x)+'</li>'}).join('')+'</'+mode+'l>');
+   else o.push(para(buf.join('\n')))}
+  buf=[];mode=''}
+ ls.forEach(function(l){var m;
+  if(!l.trim()){end();return}
+  if((m=/^(#{1,3})\s+(.*)$/.exec(l))){end();o.push(m[1].length===3?'<h4>'+inl(m[2])+'</h4>':'<h3>'+inl(m[2])+'</h3>');return}
+  if((m=/^>\s?(.*)$/.exec(l))){if(mode!=='q'){end();mode='q'}buf.push(m[1]);return}
+  if((m=/^[-*]\s+(.*)$/.exec(l))){if(mode!=='u'){end();mode='u'}buf.push(m[1]);return}
+  if((m=/^\d+[.)]\s+(.*)$/.exec(l))){if(mode!=='o'){end();mode='o'}buf.push(m[1]);return}
+  if(mode!=='p')end();
+  mode='p';buf.push(l)});
+ end();return o.join('\n')}
+function apiA(p){return token().then(function(t){return fetch(DB+'/'+p+'.json?auth='+encodeURIComponent(t)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})})}
+function itemsOf(d,st){var a=[];for(var k in(d||{})){var x=d[k];if(x&&x.t&&x.h)a.push({id:k,st:st,t:x.t,s:x.s||'',o:+x.o||0,h:x.h,m:x.m,u:x.u||0})}return a}
+function byO(a,b){return a.o-b.o}
+function artStr(x){return '<article data-id="'+esc(x.id)+'" data-t="'+esc(x.t)+'" data-g="nafs" data-s="'+esc(x.s)+'">'+clean(x.h)+'</article>'}
+/* ---- o‘quvchi tomoni: kesh + versiya tekshiruvi ---- */
+function applyArt(strs){if(window.__setArticles)window.__setArticles(strs)}
+function upShow(){$('arUp').hidden=false}
+function upHide(){$('arUp').hidden=true}
+function stageArt(strs){
+ var idle=document.body.dataset.g==='home'&&$('qpPg').hidden&&$('arM').hidden&&$('srM').hidden&&$('stM').hidden;
+ if(idle){pend=null;upHide();applyArt(strs)}else{pend=strs;upShow()}}
+function fetchArt(v){return api('GET','articles').then(function(d){var it=itemsOf(d,'pub').sort(byO);if(!it.length)return;var s=it.map(artStr);sv(ART_K,{v:v,strs:s});stageArt(s)})}
+function checkArt(){if(!ON)return;api('GET','meta/v').then(function(v){if(!v)return;var c=ld(ART_K,null);if(c&&c.v===v)return;return fetchArt(v)}).catch(function(){})}
+function asoon(){clearTimeout(AT);AT=setTimeout(checkArt,300)}
+$('arUpB').onclick=function(){if(pend){var p=pend;pend=null;upHide();applyArt(p)}};
+/* ---- egasi tomoni: maqolalar boshqaruvi ---- */
+function amsg(t){$('arMsg').textContent=t||''}
+function aerr(e){amsg(e&&e.message==='login'?'Qayta kiring':'Saqlab bo‘lmadi (ruxsat yoki internet)')}
+function allItems(){return itemsOf(AL.pub,'pub').concat(itemsOf(AL.dr,'dr'))}
+function aload(){amsg('Yuklanmoqda…');Promise.all([api('GET','articles'),apiA('drafts')]).then(function(r){AL.pub=r[0]||{};AL.dr=r[1]||{};amsg('');adraw()}).catch(function(e){amsg(e&&e.message==='login'?'Qayta kiring':'Yuklab bo‘lmadi')})}
+function adraw(){
+ var A=allItems(),pub=A.filter(function(x){return x.st==='pub'}).sort(byO),dr=A.filter(function(x){return x.st==='dr'}).sort(byO);
+ $('arSeed').hidden=!!pub.length||!(window.__ART0&&window.__ART0.length);
+ var D=$('arDl'),seen={};D.textContent='';A.forEach(function(x){if(x.s&&!seen[x.s]){seen[x.s]=1;var o=el('option');o.value=x.s;D.appendChild(o)}});
+ var L=$('arL');L.textContent='';
+ function row(x,i,arr){
+  var d=el('div','qp-it'),t=el('p',null,x.t);t.style.cursor='default';
+  t.appendChild(el('span','ar-b'+(x.st==='dr'?' d':''),x.st==='dr'?'Qoralama':'E’londa'));d.appendChild(t);
+  d.appendChild(el('div','qp-s',x.s));
+  var r=el('div','qp-ac');
+  if(x.st==='pub'){var u=el('button','g','↑'),dn=el('button','g','↓');u.type=dn.type='button';u.disabled=i===0;dn.disabled=i===arr.length-1;
+   u.onclick=function(){amove(arr[i],arr[i-1])};dn.onclick=function(){amove(arr[i],arr[i+1])};r.appendChild(u);r.appendChild(dn)}
+  var e=el('button','g','Tahrirlash'),z=el('button','g','O‘chirish');e.type=z.type='button';
+  e.onclick=function(){aopen(x)};z.onclick=function(){adel(x)};r.appendChild(e);r.appendChild(z);d.appendChild(r);L.appendChild(d)}
+ dr.forEach(row);pub.forEach(row);
+ if(!A.length)L.appendChild(el('div','qp-empty','Hozircha maqola yo‘q'))}
+function amove(a,b){var p={};p['articles/'+a.id+'/o']=b.o;p['articles/'+b.id+'/o']=a.o;p['meta/v']=Date.now();amsg('Saqlanmoqda…');api('PATCH','',p).then(function(){aload();checkArt()}).catch(aerr)}
+function adel(x){if(!confirm('«'+x.t+'» o‘chirilsinmi?'))return;var p={};p['articles/'+x.id]=null;p['drafts/'+x.id]=null;p['meta/v']=Date.now();amsg('O‘chirilmoqda…');api('PATCH','',p).then(function(){if(aed&&aed.id===x.id)aclose();aload();checkArt()}).catch(aerr)}
+function aclose(){aed=null;$('arF').hidden=true;$('arPrev').hidden=true;$('arT').value=$('arS').value=$('arC').value=''}
+function aopen(x){
+ aed=x?{id:x.id,st:x.st,o:x.o,s:x.s}:null;
+ $('arT').value=x?x.t:'';$('arS').value=x?x.s:'';
+ var m=!x||x.m!=null;$('arMode').value=m?'m':'h';$('arC').value=x?(m?x.m:x.h):'';
+ $('arFh').textContent=x?'Maqolani tahrirlash':'Yangi maqola';$('arPrev').hidden=true;$('arF').hidden=false;$('arF').scrollIntoView({block:'start'})}
+function aform(){
+ var t=$('arT').value.trim(),s=$('arS').value.trim(),c=$('arC').value,m=$('arMode').value==='m';
+ if(!t){amsg('Sarlavha yozing');return null}
+ if(!s){amsg('Bo‘lim nomini yozing');return null}
+ if(!c.trim()){amsg('Matn yozing');return null}
+ var h=m?'<h2>'+esc(t)+'</h2>\n'+md(c):(/^\s*<h2[\s>]/i.test(c)?c:'<h2>'+esc(t)+'</h2>\n'+c);
+ h=clean(h);if(h.length>400000){amsg('Matn juda uzun');return null}
+ amsg('');var o={t:t,s:s,h:h,u:Date.now()};if(m)o.m=c;return o}
+function nxo(s,ex){
+ var L=allItems().filter(function(x){return x.st==='pub'&&x.id!==ex}).sort(byO),last=-1;L.forEach(function(x,i){if(x.s===s)last=i});
+ if(last<0)return L.length?L[L.length-1].o+10:10;
+ var a=L[last].o,b=L[last+1]?L[last+1].o:a+20;return(a+b)/2}
+function nid(t){var b=slug(t),id=b,ids=allItems().map(function(x){return x.id});while(ids.indexOf(id)>=0)id=b+'-'+Math.random().toString(36).slice(2,6);return id}
+function asave(pub){
+ var o=aform();if(!o)return;
+ var id=aed?aed.id:nid(o.t),was=!!aed&&aed.st==='pub';
+ o.o=(was&&aed.s===o.s)?aed.o:nxo(o.s,id);
+ var p={};
+ if(pub){p['articles/'+id]=o;p['drafts/'+id]=null;p['meta/v']=Date.now()}
+ else{p['drafts/'+id]=o;if(was){p['articles/'+id]=null;p['meta/v']=Date.now()}}
+ amsg('Saqlanmoqda…');
+ api('PATCH','',p).then(function(){amsg('');ts(pub?'E’lon qilindi':'Qoralama saqlandi');aclose();aload();if(pub||was)checkArt()}).catch(aerr)}
+$('arB').innerHTML=ico(P.bk);
+$('arOpen').onclick=function(){if(!AU)return;$('arM').hidden=false;document.body.style.overflow='hidden';aload()};
+window.__arClose=function(){$('arM').hidden=true;aclose();document.body.style.overflow=$('qpPg').hidden?'':'hidden'};
+$('arB').onclick=window.__arClose;
+$('arNew').onclick=function(){aopen(null)};
+$('arCn').onclick=aclose;
+$('arPb').onclick=function(){asave(true)};
+$('arDr').onclick=function(){asave(false)};
+$('arPv').onclick=function(){var o=aform();if(!o)return;var P2=$('arPrev');P2.innerHTML='<article data-g="pv">'+o.h+'</article>';P2.hidden=false;P2.scrollIntoView({block:'nearest'})};
+$('arSeedB').onclick=function(){
+ var src=window.__ART0||[],p={},k=0;
+ src.forEach(function(s,i){var t=document.createElement('template');t.innerHTML=s;var a=t.content.firstElementChild;if(!a)return;
+  var ti=a.getAttribute('data-t')||('Maqola '+(i+1)),id=slug(ti);if(p['articles/'+id])id+='-'+(i+1);
+  p['articles/'+id]={t:ti,s:a.getAttribute('data-s')||'',h:clean(a.innerHTML),o:(i+1)*10,u:Date.now()};k++});
+ if(!k)return;p['meta/v']=Date.now();
+ if(!confirm(k+' ta maqola bazaga ko‘chirilsinmi?'))return;
+ amsg('Ko‘chirilmoqda…');api('PATCH','',p).then(function(){amsg('');ts('Ko‘chirildi: '+k);aload();checkArt()}).catch(aerr)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('arM').hidden&&$('qpCd').hidden)window.__arClose()});
+var c0=ld(ART_K,null);if(c0&&c0.strs&&c0.strs.length)applyArt(c0.strs);
+if(ON){checkArt();document.addEventListener('visibilitychange',function(){if(!document.hidden)asoon()});setInterval(checkArt,300000);try{var es=new EventSource(DB+'/meta/v.json');es.addEventListener('put',asoon)}catch(e){}}
 $('qp').hidden=false;
 ui();mq();window.addEventListener('resize',function(){mq()});
 if(ON){load();stream()}else console.warn('Iqtiboslar paneli: FB sozlamasi bo‘sh, demo rejim.');

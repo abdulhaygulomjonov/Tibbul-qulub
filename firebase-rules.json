@@ -13,6 +13,72 @@
       "$id": {
         ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 100"
       }
+    },
+    "articles": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      "$id": {
+        ".validate": "newData.hasChildren(['t','s','h','o']) && newData.child('t').isString() && newData.child('t').val().length <= 200 && newData.child('s').isString() && newData.child('s').val().length <= 100 && newData.child('h').isString() && newData.child('h').val().length <= 400000 && newData.child('o').isNumber()",
+        "t": {
+          ".validate": "newData.isString()"
+        },
+        "s": {
+          ".validate": "newData.isString()"
+        },
+        "h": {
+          ".validate": "newData.isString()"
+        },
+        "o": {
+          ".validate": "newData.isNumber()"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "u": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "drafts": {
+      ".read": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      "$id": {
+        ".validate": "newData.hasChildren(['t','s','h','o']) && newData.child('t').isString() && newData.child('t').val().length <= 200 && newData.child('s').isString() && newData.child('s').val().length <= 100 && newData.child('h').isString() && newData.child('h').val().length <= 400000 && newData.child('o').isNumber()",
+        "t": {
+          ".validate": "newData.isString()"
+        },
+        "s": {
+          ".validate": "newData.isString()"
+        },
+        "h": {
+          ".validate": "newData.isString()"
+        },
+        "o": {
+          ".validate": "newData.isNumber()"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "u": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "meta": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      "v": {
+        ".validate": "newData.isNumber()"
+      },
+      "$other": {
+        ".validate": false
+      }
     }
   }
 }
