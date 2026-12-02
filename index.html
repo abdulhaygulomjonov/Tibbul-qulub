@@ -296,17 +296,12 @@ article .mdx h4{border:0;padding:0;margin:2px 0 0;font:700 1.12rem/1.35 Alegreya
 #arM .ar-h{font-size:.85rem;color:var(--soft)}#arM .ar-h summary{cursor:pointer}#arM .ar-h p{margin:6px 0 0;line-height:1.7}
 .ar-b{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:999px;font:600 .72rem Figtree,sans-serif;background:var(--mint);color:var(--gtx,var(--green))}
 .ar-b.d{background:var(--chip);color:var(--atx,var(--red))}
-#egM[hidden],#egC[hidden]{display:none!important}
+#egM[hidden]{display:none!important}
 #egM{position:fixed;inset:0;z-index:54;background:var(--bg);color:var(--ink);overflow:auto}
 #egM .w{max-width:760px;margin:auto;padding:0 14px 40px}
 #egM h2{font-size:1.8rem;margin:0;flex:1}
 #egM .g{background:none;color:var(--atx,var(--green));border:1.5px solid var(--line2);border-radius:10px;padding:6px 14px;font-size:.88rem}
-#egM .qp-f button:not(.g),#egC button:not(.g){background:var(--accent,var(--deep));color:#fff;border:0;border-radius:10px;padding:8px 16px}
-#egC{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
-#egC .egc{width:100%;max-width:340px;background:var(--card);color:var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-#egC h4{margin:0;color:var(--atx,var(--green));font-size:1.1rem}
-#egC input{width:100%;font:inherit;font-size:1.2rem;letter-spacing:.3em;text-align:center;color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:10px}
-#egC .egm{color:var(--red);font-size:.85rem;min-height:1em}#egC .r{display:flex;gap:8px}#egC .g{background:none;color:var(--atx,var(--green));border:1.5px solid var(--line2);border-radius:10px;padding:8px 16px}
+#egM .qp-f button:not(.g){background:var(--accent,var(--deep));color:#fff;border:0;border-radius:10px;padding:8px 16px}
 #hmB{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 aside h5{font-size:.82rem;color:var(--soft);margin:10px 12px 2px 22px;font-weight:700}
 #toc h5{font:700 1rem Alegreya,serif;color:var(--soft);margin:14px 0 8px 10px}
@@ -615,7 +610,7 @@ if(L!=='uz')tTree(document.body);
 <h4>Muallif rasmi</h4><input id="qpAn" maxlength="100" placeholder="Muallif ismi (yuqoridagi bilan bir xil)"><input id="qpAp" maxlength="300" placeholder="Rasm yo‘li: avatars/husaynxon.jpg"><div class="r"><button type="button" id="qpAs">Muallifni saqlash</button></div>
 <h4>Maqolalar</h4><div class="r"><button type="button" id="arOpen">Maqolalarni boshqarish</button></div></div>
 <div class="qp-msg" id="pgM"></div></div></div>
-<div id="egC" hidden role="dialog" aria-label="Kod"><div class="egc"><h4>Kodni kiriting</h4><input id="egI" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Kod"><div class="egm" id="egE"></div><div class="r"><button type="button" id="egOk">OK</button><button type="button" class="g" id="egNo">Bekor</button></div></div></div>
+
 <div id="arM" hidden role="dialog" aria-label="Maqolalar"><div class="w">
 <div class="ph"><button type="button" class="rb" id="arB" aria-label="Orqaga"></button><h2>Maqolalar</h2><button type="button" class="g" id="arNew">+ Yangi</button></div>
 <div class="qp-msg" id="arMsg"></div>
@@ -738,15 +733,10 @@ function err(e){msg(why(e))}
 function resetF(){edit=null;$('qpT').value=$('qpA').value='';$('qpSv').textContent='Qo‘shish';$('qpCn').hidden=true}
 function ui(){var k=$('pgK');k.hidden=!(ON&&AU);k.textContent='Chiqish';$('pgAd').hidden=!AU;$('pgLog').hidden=true;if(!AU)resetF();pg()}
 /* ---- ega paneli: yon paneldagi Bosh sahifa tugmasini 10 soniya bosib turish + kod ---- */
-var EGK='197392';
 window.egO=function(){$('egM').hidden=false;document.body.style.overflow='hidden';if(!AU&&ON){$('pgLog').hidden=false;setTimeout(function(){$('qpEm').focus()},60)}};
 function egX(){$('egM').hidden=true;$('pgLog').hidden=true;msg('');document.body.style.overflow=$('qpPg').hidden?'':'hidden'}
 $('egB').innerHTML=ico(P.bk);$('egB').onclick=egX;
-window.egCode=function(){try{menu(false)}catch(e){}$('egI').value='';$('egE').textContent='';$('egC').hidden=false;setTimeout(function(){$('egI').focus()},60)};
-function egGo(){if($('egI').value.trim()===EGK){$('egC').hidden=true;$('egI').value='';window.egO()}else{$('egE').textContent='Kod noto‘g‘ri';$('egI').value='';$('egI').focus()}}
-$('egOk').onclick=egGo;$('egNo').onclick=function(){$('egC').hidden=true;$('egI').value=''};
-$('egI').onkeydown=function(e){if(e.key==='Enter')egGo()};
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('egC').hidden)$('egC').hidden=true;else if(!$('egM').hidden&&$('arM').hidden)egX()});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('egM').hidden&&$('arM').hidden)egX()});
 $('pgK').onclick=function(){msg('');if(AU){if(confirm('Egasi rejimidan chiqilsinmi?'))saveAu(null)}else{$('pgLog').hidden=!$('pgLog').hidden;$('qpEm').focus()}};
 $('qpNo').onclick=function(){$('pgLog').hidden=true};
 $('qpGo').onclick=function(){
@@ -992,7 +982,7 @@ T.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();T.cl
 <script>
 (function(){var B=document.getElementById('hmB'),t=null,fired=false,x0=0,y0=0;
 function stop(){clearTimeout(t);t=null}
-B.addEventListener('pointerdown',function(e){var r=B.getBoundingClientRect();if(e.clientX<r.left+r.width*.6)return;fired=false;x0=e.clientX;y0=e.clientY;stop();t=setTimeout(function(){t=null;fired=true;if(window.egCode)window.egCode()},10000)});
+B.addEventListener('pointerdown',function(e){var r=B.getBoundingClientRect();if(e.clientX<r.left+r.width*.6)return;fired=false;x0=e.clientX;y0=e.clientY;stop();t=setTimeout(function(){t=null;fired=true;if(window.egO)window.egO()},5000)});
 ['pointerup','pointercancel','pointerleave'].forEach(function(n){B.addEventListener(n,stop)});
 B.addEventListener('pointermove',function(e){if(t&&(Math.abs(e.clientX-x0)>12||Math.abs(e.clientY-y0)>12))stop()});
 B.addEventListener('contextmenu',function(e){e.preventDefault()});
