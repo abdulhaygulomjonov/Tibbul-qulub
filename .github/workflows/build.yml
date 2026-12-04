@@ -21,7 +21,7 @@ jobs:
       - name: Web fayllarni tayyorlash
         run: |
           mkdir www
-          for f in index.html manifest.webmanifest icon-192.png icon-512.png privacy.html; do
+          for f in index.html sw.js manifest.webmanifest icon-192.png icon-512.png privacy.html; do
             [ -f "$f" ] && cp "$f" www/ || echo "ESLATMA: $f topilmadi, o'tkazib yuborildi"
           done
           [ -d avatars ] && cp -r avatars www/ || true
