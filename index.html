@@ -488,11 +488,13 @@ function units(a){var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,{accept
  while((t=w.nextNode())){b=t.parentElement.closest(BL)||a;u=map.get(b);if(!u){u={el:b,nodes:[],offs:[],text:''};map.set(b,u);out.push(u)}u.offs.push(u.text.length);u.nodes.push(t);u.text+=t.data}
  return out}
 function norm(u){return u.N||(u.N=nz(u.text))}
-function finds(u,qs){var N=norm(u),s=N.s,r=[];qs.forEach(function(q){var i=0;while((i=s.indexOf(q,i))>=0){r.push([N.m[i],N.m[i+q.length-1]+1]);i+=q.length}});
+function wch(c){return !!c&&/[\p{L}\p{N}']/u.test(c)}
+function hasW(s,t){var i=0;while((i=s.indexOf(t,i))>=0){if(i===0||!wch(s.charAt(i-1)))return true;i++}return false}
+function finds(u,qs){var N=norm(u),s=N.s,r=[];qs.forEach(function(q){var i=0;while((i=s.indexOf(q,i))>=0){if(i===0||!wch(s.charAt(i-1))){r.push([N.m[i],N.m[i+q.length-1]+1]);i+=q.length}else i++}});
  r.sort(function(a,b){return a[0]-b[0]});var o=[];r.forEach(function(x){var l=o[o.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else o.push(x)});return o}
 function scan(us,toks,P){var h=[],mode='p',r;
  us.forEach(function(u){r=finds(u,[P]);if(r.length)h.push({u:u,r:r})});
- if(!h.length&&toks.length>1){var ok=toks.every(function(t){return us.some(function(u){return norm(u).s.indexOf(t)>=0})});
+ if(!h.length&&toks.length>1){var ok=toks.every(function(t){return us.some(function(u){return hasW(norm(u).s,t)})});
   if(ok){mode='w';us.forEach(function(u){r=finds(u,toks);if(r.length)h.push({u:u,r:r})})}}
  return{mode:mode,hits:h}}
 function cnt(h){return h.reduce(function(n,x){return n+x.r.length},0)}
@@ -534,6 +536,7 @@ function run(){var q=$('qIn').value,R=$('qRes'),I=$('qInfo');clearHl();R.replace
   return}
  var N=all.filter(function(x){return x.dataset.g==='nafs'}).concat(window.__mlDocs?window.__mlDocs():[]),res=[],tot=0;
  N.forEach(function(a){var sc=scan(units(a),pq.toks,pq.P);if(sc.hits.length){var c=cnt(sc.hits);tot+=c;res.push({a:a,sc:sc,c:c})}});
+ if(res.some(function(x){return x.sc.mode==='p'})){res=res.filter(function(x){return x.sc.mode==='p'});tot=res.reduce(function(n,x){return n+x.c},0)}
  res.sort(function(x,y){return(x.sc.mode===y.sc.mode?0:(x.sc.mode==='p'?-1:1))||(y.c-x.c)});
  if(!res.length){I.textContent='';R.appendChild(el('p','qhint',T('Hech narsa topilmadi')));return}
  I.textContent=L4(tot+' ta natija \u00B7 '+res.length+' ta maqola',tot+' results in '+res.length+' articles',tot+' совпадений в '+res.length+' статьях',res.length+' makalede '+tot+' sonuç');
