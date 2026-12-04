@@ -206,6 +206,28 @@ var editing = null;     // article being edited {id, st}
 
 /* ========== UTILS ========== */
 function $(id){return document.getElementById(id)}
+/* Telegram/WebView da prompt() va confirm() ishlamaydi - o'z oynamiz */
+function dlg(msg,withInput,def){
+  return new Promise(function(res){
+    var bg=document.createElement('div');bg.className='modal-bg';
+    var m=document.createElement('div');m.className='modal';
+    var h=document.createElement('h3');h.textContent=msg;m.appendChild(h);
+    var inp=null;
+    if(withInput){inp=document.createElement('input');inp.type='text';inp.value=def||'';
+      inp.style.cssText='width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem';m.appendChild(inp)}
+    var b=document.createElement('div');b.className='btns';
+    var no=document.createElement('button');no.type='button';no.className='btn btn-ghost';no.style.width='auto';no.textContent='Bekor';
+    var ok=document.createElement('button');ok.type='button';ok.className='btn btn-primary';ok.style.width='auto';ok.textContent='OK';
+    b.appendChild(no);b.appendChild(ok);m.appendChild(b);bg.appendChild(m);document.body.appendChild(bg);
+    function done(v){bg.remove();res(v)}
+    no.onclick=function(){done(withInput?null:false)};
+    ok.onclick=function(){done(withInput?inp.value:true)};
+    bg.addEventListener('click',function(e){if(e.target===bg)no.onclick()});
+    if(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter')ok.onclick();if(e.key==='Escape')no.onclick()});setTimeout(function(){inp.focus()},50)}
+  });
+}
+function ask(msg,def){return dlg(msg,true,def)}
+function sure(msg){return dlg(msg,false)}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2200)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
@@ -399,8 +421,8 @@ function secPath(id){
   while(id&&SC[id]&&g++<12){a.unshift(SC[id].n);id=SC[id].p||''}
   return a.join(' › ');
 }
-function confirmDelArt(id,st){
-  if(!confirm('Maqolani o‘chirishni tasdiqlaysizmi? Bu amalni qaytarib bo‘lmaydi.')) return;
+async function confirmDelArt(id,st){
+  if(!await sure('Maqolani o‘chirishni tasdiqlaysizmi? Bu amalni qaytarib bo‘lmaydi.')) return;
   var path = (st==='pub'?'articles/':'drafts/')+id;
   var p={}; p[path]=null; p['meta/v']=now();
   api('PATCH','',p).then(function(){
@@ -597,8 +619,8 @@ function renderSecs(c){
     (can('sections')?'<button class="btn btn-primary btn-sm" id="addRoot">+ Asosiy bo‘lim</button>':'')+
     '</div><div class="tree" style="padding:14px">'+tree('',0)+'</div></div>';
   var ar=$('addRoot');
-  if(ar) ar.onclick=function(){
-    var n=prompt('Yangi asosiy bo‘lim nomi:');
+  if(ar) ar.onclick=async function(){
+    var n=await ask('Yangi asosiy bo‘lim nomi:');
     if(!n||!n.trim()) return;
     n=n.trim().slice(0,60);
     var id='x-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||uid();
@@ -608,19 +630,19 @@ function renderSecs(c){
     api('PATCH','',p).then(function(){DATA.sections[id]={n:n,p:'',o:maxO+10};audit('add_section',id,n);toast('Qo‘shildi');showPanel('secs')})
       .catch(function(e){toast('Xato: '+e.message)});
   };
-  c.querySelector('.tree').addEventListener('click',function(e){
+  c.querySelector('.tree').addEventListener('click',async function(e){
     var btn=e.target.closest('button[data-act]'); if(!btn) return;
     var id=btn.closest('.row').dataset.id;
     var s=DATA.sections[id];
     if(btn.dataset.act==='ren'){
-      var n=prompt('Yangi nom:',s.n); if(!n||!n.trim()) return;
+      var n=await ask('Yangi nom:',s.n); if(!n||!n.trim()) return;
       n=n.trim().slice(0,60);
       var p={}; p['sections/'+id+'/n']=n; p['meta/v']=now();
       api('PATCH','',p).then(function(){DATA.sections[id].n=n;audit('rename_section',id,n);toast('Yangilandi');showPanel('secs')})
         .catch(function(e){toast('Xato: '+e.message)});
     }
     if(btn.dataset.act==='add'){
-      var n=prompt('Ichki bo‘lim nomi:'); if(!n||!n.trim()) return;
+      var n=await ask('Ichki bo‘lim nomi:'); if(!n||!n.trim()) return;
       n=n.trim().slice(0,60);
       var nid=uid();
       var maxO=0; kids(id).forEach(function(k){maxO=Math.max(maxO,DATA.sections[k].o||0)});
@@ -633,7 +655,7 @@ function renderSecs(c){
       var hasArts=Object.keys(DATA.articles).some(function(k){return DATA.articles[k].sid===id})||
                   Object.keys(DATA.drafts).some(function(k){return DATA.drafts[k].sid===id});
       if(hasKids||hasArts){toast('Bo‘lim bo‘sh emas — avval ichidagilarni ko‘chiring yoki o‘chiring');return}
-      if(!confirm('"'+s.n+'" bo‘limini o‘chirish?')) return;
+      if(!await sure('"'+s.n+'" bo‘limini o‘chirish?')) return;
       var p={}; p['sections/'+id]=null; p['meta/v']=now();
       api('PATCH','',p).then(function(){delete DATA.sections[id];audit('delete_section',id,s.n);toast('O‘chirildi');showPanel('secs')})
         .catch(function(e){toast('Xato: '+e.message)});
@@ -654,27 +676,27 @@ function renderQuotes(c){
   html+='</tbody></table></div></div>';
   c.innerHTML=list.length?html:'<div class="empty">Iqtiboslar yo‘q</div>';
   var nq=$('newQ');
-  if(nq) nq.onclick=function(){
-    var t=prompt('Iqtibos matni:'); if(!t||!t.trim()) return;
-    var a=prompt('Muallif (ixtiyoriy):')||'';
+  if(nq) nq.onclick=async function(){
+    var t=await ask('Iqtibos matni:'); if(!t||!t.trim()) return;
+    var a=await ask('Muallif (ixtiyoriy):')||'';
     var id=uid(); var maxO=0; Object.keys(DATA.quotes).forEach(function(k){maxO=Math.max(maxO,DATA.quotes[k].o||0)});
     var rec={t:t.trim().slice(0,1500),a:a.trim().slice(0,200),o:maxO+10};
     var p={}; p['quotes/'+id]=rec; p['meta/v']=now();
     api('PATCH','',p).then(function(){DATA.quotes[id]=rec;audit('add_quote',id,'');toast('Qo‘shildi');showPanel('quotes')})
       .catch(function(e){toast('Xato: '+e.message)});
   };
-  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',function(e){
+  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',async function(e){
     var btn=e.target.closest('button[data-act]'); if(!btn) return;
     var id=btn.closest('tr').dataset.id; var q=DATA.quotes[id];
     if(btn.dataset.act==='edit'){
-      var t=prompt('Iqtibos matni:',q.t); if(t==null) return;
-      var a=prompt('Muallif:',q.a||''); if(a==null) return;
+      var t=await ask('Iqtibos matni:',q.t); if(t==null) return;
+      var a=await ask('Muallif:',q.a||''); if(a==null) return;
       var p={}; p['quotes/'+id+'/t']=t.trim().slice(0,1500); p['quotes/'+id+'/a']=(a||'').trim().slice(0,200); p['meta/v']=now();
       api('PATCH','',p).then(function(){DATA.quotes[id].t=t.trim();DATA.quotes[id].a=(a||'').trim();audit('edit_quote',id,'');toast('Yangilandi');showPanel('quotes')})
         .catch(function(e){toast('Xato: '+e.message)});
     }
     if(btn.dataset.act==='del'){
-      if(!confirm('Iqtibosni o‘chirish?')) return;
+      if(!await sure('Iqtibosni o‘chirish?')) return;
       var p={}; p['quotes/'+id]=null; p['meta/v']=now();
       api('PATCH','',p).then(function(){delete DATA.quotes[id];audit('delete_quote',id,'');toast('O‘chirildi');showPanel('quotes')})
         .catch(function(e){toast('Xato: '+e.message)});
@@ -695,25 +717,25 @@ function renderAuthors(c){
   html+='</tbody></table></div></div>';
   c.innerHTML=list.length?html:'<div class="empty">Mualliflar yo‘q</div>';
   var na=$('newAu');
-  if(na) na.onclick=function(){
-    var n=prompt('Muallif ismi:'); if(!n||!n.trim()) return;
+  if(na) na.onclick=async function(){
+    var n=await ask('Muallif ismi:'); if(!n||!n.trim()) return;
     var id=uid();
     var rec={n:n.trim().slice(0,100),o:10};
     var p={}; p['authors/'+id]=rec;
     api('PATCH','',p).then(function(){DATA.authors[id]=rec;audit('add_author',id,n);toast('Qo‘shildi');showPanel('authors')})
       .catch(function(e){toast('Xato: '+e.message)});
   };
-  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',function(e){
+  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',async function(e){
     var btn=e.target.closest('button[data-act]'); if(!btn) return;
     var id=btn.closest('tr').dataset.id; var a=DATA.authors[id];
     if(btn.dataset.act==='edit'){
-      var n=prompt('Ism:',a.n); if(!n||!n.trim()) return;
+      var n=await ask('Ism:',a.n); if(!n||!n.trim()) return;
       var p={}; p['authors/'+id+'/n']=n.trim().slice(0,100);
       api('PATCH','',p).then(function(){DATA.authors[id].n=n.trim();audit('edit_author',id,n);toast('Yangilandi');showPanel('authors')})
         .catch(function(e){toast('Xato: '+e.message)});
     }
     if(btn.dataset.act==='del'){
-      if(!confirm('Muallifni o‘chirish?')) return;
+      if(!await sure('Muallifni o‘chirish?')) return;
       var p={}; p['authors/'+id]=null;
       api('PATCH','',p).then(function(){delete DATA.authors[id];audit('delete_author',id,a.n);toast('O‘chirildi');showPanel('authors')})
         .catch(function(e){toast('Xato: '+e.message)});
@@ -735,7 +757,7 @@ function renderReview(c){
   });
   html+='</tbody></table></div></div>';
   c.innerHTML=html;
-  c.querySelector('tbody').addEventListener('click',function(e){
+  c.querySelector('tbody').addEventListener('click',async function(e){
     var btn=e.target.closest('button[data-act]'); if(!btn) return;
     var id=btn.closest('tr').dataset.id; var a=DATA.drafts[id];
     if(btn.dataset.act==='view') openEditor(id,'dr');
@@ -746,7 +768,7 @@ function renderReview(c){
         .catch(function(e){toast('Xato: '+e.message)});
     }
     if(btn.dataset.act==='no'){
-      var reason=prompt('Rad etish sababi:')||'';
+      var reason=await ask('Rad etish sababi:')||'';
       var p={}; p['drafts/'+id+'/status']='rejected'; p['drafts/'+id+'/rejectReason']=reason.slice(0,500);
       api('PATCH','',p).then(function(){DATA.drafts[id].status='rejected';audit('reject',id,reason);toast('Rad etildi');showPanel('review')})
         .catch(function(e){toast('Xato: '+e.message)});
@@ -788,22 +810,22 @@ function renderUsers(c){
     html+='</tbody></table></div></div>';
     html+='<p style="margin-top:14px;color:var(--muted);font-size:.85rem">Yangi admin qo‘shish uchun avval Firebase Authentication da foydalanuvchi yarating, keyin shu yerda UID ni kiriting.</p>';
     c.innerHTML=html;
-    $('addAdm').onclick=function(){
-      var uid=prompt('Foydalanuvchi UID (Firebase Auth):'); if(!uid||!uid.trim()) return;
-      var name=prompt('Ism:')||'';
-      var email=prompt('Email:')||'';
-      var role=prompt('Rol (super|manager|editor|reviewer):','editor');
+    $('addAdm').onclick=async function(){
+      var uid=await ask('Foydalanuvchi UID (Firebase Auth):'); if(!uid||!uid.trim()) return;
+      var name=await ask('Ism:')||'';
+      var email=await ask('Email:')||'';
+      var role=await ask('Rol (super|manager|editor|reviewer):','editor');
       if(['super','manager','editor','reviewer'].indexOf(role)<0){toast('Noto‘g‘ri rol');return}
       var rec={role:role,name:name.trim().slice(0,100),email:email.trim().slice(0,120),created:now()};
       api('PUT','adminUsers/'+uid.trim(),rec).then(function(){
         DATA.adminUsers[uid.trim()]=rec;audit('add_admin',uid,role);toast('Qo‘shildi');showPanel('users');
       }).catch(function(e){toast('Xato: '+e.message)});
     };
-    c.querySelector('tbody').addEventListener('click',function(e){
+    c.querySelector('tbody').addEventListener('click',async function(e){
       var btn=e.target.closest('button[data-act]'); if(!btn) return;
       var uid=btn.closest('tr').dataset.uid;
       if(btn.dataset.act==='role'){
-        var role=prompt('Yangi rol (super|manager|editor|reviewer):',DATA.adminUsers[uid].role);
+        var role=await ask('Yangi rol (super|manager|editor|reviewer):',DATA.adminUsers[uid].role);
         if(['super','manager','editor','reviewer'].indexOf(role)<0) return;
         api('PUT','adminUsers/'+uid+'/role',JSON.stringify(role)).catch(function(){});
         // better:
@@ -812,7 +834,7 @@ function renderUsers(c){
           .catch(function(e){toast('Xato: '+e.message)});
       }
       if(btn.dataset.act==='del'){
-        if(!confirm('Admin huquqini olib tashlash?')) return;
+        if(!await sure('Admin huquqini olib tashlash?')) return;
         api('PUT','adminUsers/'+uid,null).then(function(){delete DATA.adminUsers[uid];audit('remove_admin',uid,'');toast('Olib tashlandi');showPanel('users')})
           .catch(function(e){toast('Xato: '+e.message)});
       }
