@@ -9,21 +9,14 @@ GitHub'ga kod yuklash va APK'ni qayta yig‘ish **shart emas**.
    ichidagi matnni to‘liq qo‘yib, *Publish* bosing.
 2. **Kod.** Shu repodagi fayllarni GitHub'ga yuklang (`index.html`, `firebase-rules.json`,
    `.github/workflows/build.yml`). Actions yangi APK yig‘adi, uni bir marta o‘rnating.
-3. **Ega sifatida kirish.** Bosh sahifadagi katta bosh rasmning o‘ng tomonini 5 soniya bosib
-   turing, email/parol bilan kiring → *Ega paneli*.
+3. **Tahrir rejimi.** Tepadagi qidiruv tugmasini 10 soniya bosib turing. Birinchi marta email va
+   parol so‘raladi, keyin shu tugma rejimni yoqadi va o‘chiradi.
 
 ## Har kungi ish
 
-*Iqtiboslar* → (kirgan bo‘lsangiz) *Maqolalarni boshqarish* → **+ Yangi**.
-
-- **Ko‘rish** — o‘quvchi qanday ko‘rishini oldindan ko‘rsatadi.
-- **Qoralama** — faqat sizga ko‘rinadi.
-- **E’lon qilish** — hamma foydalanuvchida yangilanadi (bosh sahifada darhol,
-  o‘qiyotgan bo‘lsa *Yangilash* tugmasi chiqadi).
-- ↑ ↓ — tartibni o‘zgartirish, *Tahrirlash*, *O‘chirish*.
-
-Yozish qoidalari: `## Sarlavha`, `> iqtibos`, `> — manba`, `- ro‘yxat`, `1. raqamli`,
-`**qalin**`, `*kursiv*`. Arabcha qatorlar avtomatik o‘ngdan chapga yoziladi.
+Tahrir rejimida yon menyuda katta bo‘limlar ichida **⋮** turadi (bo‘lim qo‘shish, nomini
+o‘zgartirish), ro‘yxatdagi **⋮** orqali nom o‘zgartiriladi. Katta bo‘limlar ostidagi
+**+ Bo‘lim qo‘shish** yangi katta bo‘lim yaratadi.
 
 ## Qanday ishlaydi
 
@@ -41,7 +34,7 @@ Muhim o‘zgarishlardan oldin Firebase Console → Realtime Database → ⋮ →
 
 ## Bo‘lim ichida bo‘lim
 
-*Maqolalarni boshqarish* → **Bo‘limlar** yorlig‘i: **+ Bo‘lim**, har bir bo‘limda **+ Ichki bo‘lim**,
+**⋮** → *Bo‘limlar ro‘yxati*: **+ Bo‘lim**, har bir bo‘limda **+ Ichki bo‘lim**,
 ↑ ↓, *Tahrirlash* (nomi va qaysi bo‘lim ichida turishi), *O‘chirish* (ichi bo‘sh bo‘lsagina).
 Maqola shaklida bo‘lim ro‘yxatdan tanlanadi. O‘quvchiga bo‘limlar ichma-ich sarlavha bo‘lib ko‘rinadi.
 
@@ -55,7 +48,4 @@ ega uchun «Tahrirlash» tugmasi chiqadi.
 Bo‘limlar va yozuvlar bazada (`sections`, `articles`). Ilova ichida default ma’lumot yo‘q: bir martalik
 ko‘chirish bajarilgan va tegishli kod (SEED bloki, `mlSeed`, «Ma’lumotlarni ko‘chirish» tugmasi) olib tashlangan.
 
-**Yozuv belgilari** (Muslim lifestyle bilan bir xil): `**qalin**`, `==belgilash==`, `__tagiga chizish__`,
-`~~qiya~~`, `%%chizilgan%%`, `{{r|qizil}}` (`r g b o p` ranglari), `> iqtibos`, `## sarlavha`.
-
-**Bilishingiz kerak:** qidiruv hozircha faqat kitob maqolalarida ishlaydi.
+Qidiruv kitob maqolalarida ham, Muslim lifestyle yozuvlarida ham ishlaydi.
