@@ -1,113 +1,127 @@
 {
   "rules": {
+    ".read": false,
+    ".write": false,
+
+    "adminUsers": {
+      ".read": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && root.child('adminUsers').child(auth.uid).child('role').val() === 'super'))",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && root.child('adminUsers').child(auth.uid).child('role').val() === 'super'))",
+        ".validate": "newData.hasChildren(['role']) && newData.child('role').isString() && (newData.child('role').val() === 'super' || newData.child('role').val() === 'manager' || newData.child('role').val() === 'editor' || newData.child('role').val() === 'reviewer')",
+        "role": { ".validate": "newData.isString()" },
+        "name": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "email": { ".validate": "newData.isString() && newData.val().length <= 120" },
+        "created": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+
     "quotes": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager')))",
       "$id": {
-        ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 1500 && newData.child('o').isNumber()"
+        ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 1500 && newData.child('o').isNumber()",
+        "t": { ".validate": "newData.isString()" },
+        "a": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "o": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
       }
     },
+
     "authors": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager')))",
       "$id": {
-        ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 100"
+        ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 100",
+        "n": { ".validate": "newData.isString()" },
+        "o": { ".validate": "newData.isNumber()" },
+        "p": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "$other": { ".validate": false }
       }
     },
+
     "articles": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager')))",
       "$id": {
         ".validate": "newData.hasChildren(['t','s','h','o']) && newData.child('t').isString() && newData.child('t').val().length <= 200 && newData.child('s').isString() && newData.child('s').val().length <= 100 && newData.child('h').isString() && newData.child('h').val().length <= 400000 && newData.child('o').isNumber()",
-        "t": {
-          ".validate": "newData.isString()"
-        },
-        "s": {
-          ".validate": "newData.isString()"
-        },
-        "h": {
-          ".validate": "newData.isString()"
-        },
-        "o": {
-          ".validate": "newData.isNumber()"
-        },
-        "m": {
-          ".validate": "newData.isString() && newData.val().length <= 400000"
-        },
-        "u": {
-          ".validate": "newData.isNumber()"
-        },
-        "$other": {
-          ".validate": false
-        },
-        "sid": {
-          ".validate": "newData.isString() && newData.val().length <= 80"
-        }
+        "t": { ".validate": "newData.isString()" },
+        "s": { ".validate": "newData.isString()" },
+        "h": { ".validate": "newData.isString()" },
+        "o": { ".validate": "newData.isNumber()" },
+        "m": { ".validate": "newData.isString() && newData.val().length <= 400000" },
+        "u": { ".validate": "newData.isNumber()" },
+        "sid": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "$other": { ".validate": false }
       }
     },
+
     "drafts": {
-      ".read": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
-      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      ".read": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || root.child('adminUsers').child(auth.uid).exists())",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager' || root.child('adminUsers').child(auth.uid).child('role').val() === 'editor')))",
       "$id": {
         ".validate": "newData.hasChildren(['t','s','h','o']) && newData.child('t').isString() && newData.child('t').val().length <= 200 && newData.child('s').isString() && newData.child('s').val().length <= 100 && newData.child('h').isString() && newData.child('h').val().length <= 400000 && newData.child('o').isNumber()",
-        "t": {
-          ".validate": "newData.isString()"
-        },
-        "s": {
-          ".validate": "newData.isString()"
-        },
-        "h": {
-          ".validate": "newData.isString()"
-        },
-        "o": {
-          ".validate": "newData.isNumber()"
-        },
-        "m": {
-          ".validate": "newData.isString() && newData.val().length <= 400000"
-        },
-        "u": {
-          ".validate": "newData.isNumber()"
-        },
-        "$other": {
-          ".validate": false
-        },
-        "sid": {
-          ".validate": "newData.isString() && newData.val().length <= 80"
-        }
+        "t": { ".validate": "newData.isString()" },
+        "s": { ".validate": "newData.isString()" },
+        "h": { ".validate": "newData.isString()" },
+        "o": { ".validate": "newData.isNumber()" },
+        "m": { ".validate": "newData.isString() && newData.val().length <= 400000" },
+        "u": { ".validate": "newData.isNumber()" },
+        "sid": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "status": { ".validate": "newData.isString() && (newData.val() === 'draft' || newData.val() === 'review' || newData.val() === 'rejected')" },
+        "rejectReason": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "$other": { ".validate": false }
       }
     },
-    "meta": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
-      "v": {
-        ".validate": "newData.isNumber()"
-      },
-      "$other": {
-        ".validate": false
-      },
-      "seed": {
-        ".validate": "newData.isNumber()"
-      },
-      "mlseed": {
-        ".validate": "newData.isNumber()"
-      }
-    },
+
     "sections": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23'",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager')))",
       "$id": {
         ".validate": "newData.hasChildren(['n','o']) && newData.child('n').isString() && newData.child('n').val().length <= 60 && newData.child('o').isNumber()",
-        "n": {
-          ".validate": "newData.isString()"
-        },
-        "o": {
-          ".validate": "newData.isNumber()"
-        },
-        "p": {
-          ".validate": "newData.isString() && newData.val().length <= 80"
-        },
-        "$other": {
-          ".validate": false
+        "n": { ".validate": "newData.isString()" },
+        "o": { ".validate": "newData.isNumber()" },
+        "p": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "meta": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager')))",
+      "v": { ".validate": "newData.isNumber()" },
+      "seed": { ".validate": "newData.isNumber()" },
+      "mlseed": { ".validate": "newData.isNumber()" },
+      "$other": { ".validate": false }
+    },
+
+    "audit": {
+      ".read": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && root.child('adminUsers').child(auth.uid).child('role').val() === 'super'))",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || root.child('adminUsers').child(auth.uid).exists())",
+      "$id": {
+        ".validate": "newData.hasChildren(['uid','action','ts']) && newData.child('uid').isString() && newData.child('action').isString() && newData.child('action').val().length <= 80 && newData.child('ts').isNumber()",
+        "uid": { ".validate": "newData.isString()" },
+        "action": { ".validate": "newData.isString()" },
+        "target": { ".validate": "newData.isString() && newData.val().length <= 120" },
+        "detail": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "versions": {
+      ".read": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && root.child('adminUsers').child(auth.uid).child('role').val() === 'super'))",
+      ".write": "auth != null && (auth.uid === 'NIMzNXyklMUbnIElTZB6rFELLH23' || (root.child('adminUsers').child(auth.uid).exists() && (root.child('adminUsers').child(auth.uid).child('role').val() === 'super' || root.child('adminUsers').child(auth.uid).child('role').val() === 'manager')))",
+      "$articleId": {
+        "$ts": {
+          ".validate": "newData.hasChildren(['t','h','ts','uid'])",
+          "t": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "s": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "h": { ".validate": "newData.isString() && newData.val().length <= 400000" },
+          "sid": { ".validate": "newData.isString()" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "uid": { ".validate": "newData.isString()" },
+          "$other": { ".validate": false }
         }
       }
     }

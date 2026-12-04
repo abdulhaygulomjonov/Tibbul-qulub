@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tibbul Qulub — Admin Panel</title>
+<meta name="theme-color" content="#0A2E22">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Alegreya:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1f18; --sidebar:#0a2e22; --card:#132a22; --border:#1e3d32;
+  --text:#e8f0ec; --muted:#8aa396; --accent:#1a7a4c; --accent2:#c49a3c;
+  --danger:#b54a3a; --ok:#2d8a5e; --warn:#c49a3c;
+  --radius:12px; --shadow:0 4px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:15px/1.55 Figtree,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent2);text-decoration:none}
+button{cursor:pointer;border:none;background:none}
+.hidden{display:none!important}
+
+/* LOGIN */
+#loginScreen{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 30% 20%,#143d2e 0%,var(--bg) 60%)}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 32px;box-shadow:var(--shadow)}
+.login-card h1{font-family:Alegreya,serif;font-size:1.6rem;margin-bottom:6px;color:#fff}
+.login-card .sub{color:var(--muted);margin-bottom:28px;font-size:.95rem}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+.field input{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;outline:none;transition:border .15s}
+.field input:focus{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;font-weight:600;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff;width:100%}
+.btn-primary:hover{background:#159a58}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:7px 12px;font-size:.85rem;border-radius:6px}
+.err{color:#f0a090;font-size:.85rem;margin-top:12px;min-height:1.2em}
+
+/* APP SHELL */
+#app{display:none;height:100%;}
+#app.on{display:flex}
+.sidebar{width:260px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar .brand{padding:22px 20px 18px;border-bottom:1px solid var(--border)}
+.sidebar .brand h2{font-family:Alegreya,serif;font-size:1.25rem;color:#fff}
+.sidebar .brand span{font-size:.75rem;color:var(--muted)}
+.nav{flex:1;overflow-y:auto;padding:12px 10px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:8px;color:var(--muted);font-weight:500;text-align:left;margin-bottom:2px}
+.nav button:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav button.active{background:rgba(26,122,76,.25);color:#7ddea8}
+.nav .ico{width:20px;text-align:center;opacity:.85}
+.sidebar .foot{padding:14px 16px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.sidebar .foot .role{color:var(--accent2);font-weight:600}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.topbar{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(10,46,34,.6);backdrop-filter:blur(8px)}
+.topbar h1{font-size:1.1rem;font-weight:600}
+.content{flex:1;overflow-y:auto;padding:24px}
+.panel{display:none}
+.panel.active{display:block}
+
+/* CARDS / TABLES */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px}
+.stat .n{font-size:1.7rem;font-weight:700;color:#fff}
+.stat .l{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card-h{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-h h3{font-size:1rem;font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar input,.toolbar select{padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;min-width:140px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem}
+th{color:var(--muted);font-weight:500;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.72rem;font-weight:600}
+.badge-pub{background:rgba(45,138,94,.2);color:#6dcea0}
+.badge-dr{background:rgba(196,154,60,.15);color:#e0c070}
+.badge-rev{background:rgba(80,120,200,.2);color:#9bb8f0}
+.badge-rej{background:rgba(181,74,58,.2);color:#f0a090}
+.actions{display:flex;gap:6px}
+.actions button{padding:5px 9px;border-radius:5px;font-size:.8rem;border:1px solid var(--border);color:var(--muted)}
+.actions button:hover{border-color:var(--muted);color:var(--text)}
+
+/* EDITOR */
+.editor-wrap{display:grid;grid-template-columns:1fr 320px;gap:18px}
+@media(max-width:960px){.editor-wrap{grid-template-columns:1fr}}
+.ed-main{display:flex;flex-direction:column;gap:12px}
+.ed-main input.title{font-size:1.35rem;font-weight:600;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px;width:100%}
+.ed-main input.sub{padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px;width:100%;color:var(--muted)}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:8px 8px 0 0}
+.tb button{width:34px;height:32px;border-radius:5px;color:var(--muted);font-size:.9rem}
+.tb button:hover{background:rgba(255,255,255,.06);color:#fff}
+.tb .sep{width:1px;background:var(--border);margin:4px 6px}
+#edBody{min-height:380px;padding:16px;background:var(--bg);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;outline:none;line-height:1.7}
+#edBody:empty:before{content:attr(data-placeholder);color:var(--muted)}
+#edSource{min-height:380px;padding:14px;background:#0a1812;border:1px solid var(--border);border-radius:8px;font-family:ui-monospace,monospace;font-size:.85rem;width:100%;resize:vertical;display:none}
+.ed-side .card{padding:16px}
+.ed-side label{display:block;font-size:.78rem;color:var(--muted);margin:12px 0 6px}
+.ed-side select,.ed-side input{width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px}
+.ed-side .btn{width:100%;margin-top:10px}
+
+/* TREE */
+.tree ul{list-style:none;padding-left:18px}
+.tree > ul{padding-left:0}
+.tree li{margin:4px 0}
+.tree .row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px}
+.tree .row:hover{background:rgba(255,255,255,.04)}
+.tree .nm{flex:1;font-weight:500}
+.tree .meta{font-size:.75rem;color:var(--muted)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;width:100%;max-width:440px;box-shadow:var(--shadow)}
+.modal h3{margin-bottom:16px;font-size:1.1rem}
+.modal .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a3d30;color:#fff;padding:12px 22px;border-radius:8px;font-weight:500;box-shadow:var(--shadow);transition:transform .25s;z-index:200;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-280px;top:0;bottom:0;z-index:50;transition:left .25s}
+  .sidebar.open{left:0}
+  .main{width:100%}
+}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Tibbul Qulub</h1>
+    <p class="sub">Professional Admin Panel 2.0</p>
+    <div class="field"><label>Email</label><input id="lgEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div>
+    <div class="field"><label>Parol</label><input id="lgPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn btn-primary" id="lgBtn">Kirish</button>
+    <div class="err" id="lgErr"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>Tibbul Qulub</h2>
+      <span>Admin Panel</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-p="dash" class="active"><span class="ico">◈</span> Dashboard</button>
+      <button data-p="arts"><span class="ico">✎</span> Maqolalarni boshqarish</button>
+      <button data-p="quotes"><span class="ico">❝</span> Iqtiboslar</button>
+      <button data-p="authors"><span class="ico">👤</span> Mualliflar</button>
+      <button data-p="secs"><span class="ico">☰</span> Bo‘limlar</button>
+      <button data-p="drafts"><span class="ico">📄</span> Qoralamalar</button>
+      <button data-p="review"><span class="ico">✓</span> Kontent tekshiruvi</button>
+      <button data-p="media"><span class="ico">🖼</span> Media kutubxonasi</button>
+      <button data-p="users"><span class="ico">🛡</span> Foydalanuvchilar va rollar</button>
+      <button data-p="audit"><span class="ico">📋</span> Faoliyat tarixi</button>
+      <button data-p="settings"><span class="ico">⚙</span> Sozlamalar</button>
+    </nav>
+    <div class="foot">
+      <div id="userName">—</div>
+      <div class="role" id="userRole">—</div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:10px;width:100%" id="logoutBtn">Chiqish</button>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm" id="menuToggle" style="display:none">☰</button>
+        <span id="syncInfo" style="font-size:.8rem;color:var(--muted)"></span>
+      </div>
+    </div>
+    <div class="content" id="content">
+      <!-- panels injected by JS -->
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+/* ========== CONFIG ========== */
+var FB = {
+  apiKey: 'AIzaSyDlPkilkmFEKZObjBCnlQ9iCHUmUdnrTIY',
+  databaseURL: 'https://tibbul-qulub-default-rtdb.asia-southeast1.firebasedatabase.app'
+};
+var SUPER = 'NIMzNXyklMUbnIElTZB6rFELLH23';
+var DB = FB.databaseURL.replace(/\/$/,'');
+var AUTH_KEY = 'tq-admin-auth';
+var ROLE_KEY = 'tq-admin-role';
+
+/* ========== STATE ========== */
+var AU = null;          // {idToken, refreshToken, exp, uid, email}
+var ROLE = null;        // super|manager|editor|reviewer
+var DATA = {articles:{}, drafts:{}, sections:{}, quotes:{}, authors:{}, audit:{}, adminUsers:{}};
+var curPanel = 'dash';
+var editing = null;     // article being edited {id, st}
+
+/* ========== UTILS ========== */
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2200)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function uid(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function now(){return Date.now()}
+
+/* ========== AUTH ========== */
+function saveAu(a){AU=a;if(a)sv(AUTH_KEY,a);else localStorage.removeItem(AUTH_KEY)}
+function token(){
+  if(!AU)return Promise.reject(new Error('login'));
+  if(AU.exp - Date.now() > 60000) return Promise.resolve(AU.idToken);
+  return post('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{
+    c:'application/x-www-form-urlencoded',
+    b:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.refreshToken)
+  }).then(function(d){
+    if(!d.id_token){saveAu(null);throw new Error('login')}
+    saveAu({idToken:d.id_token,refreshToken:d.refresh_token||AU.refreshToken,exp:Date.now()+(+d.expires_in)*1000,uid:AU.uid,email:AU.email});
+    return d.id_token;
+  });
+}
+function post(url,opt){
+  return fetch(url,{method:'POST',headers:opt.c?{'Content-Type':opt.c}:{},body:opt.b}).then(function(r){
+    return r.json().then(function(d){if(!r.ok)throw new Error((d.error&&d.error.message)||r.status);return d});
+  });
+}
+function api(method, path, body){
+  var h = {method: method};
+  if(body !== undefined){h.headers={'Content-Type':'application/json'};h.body=JSON.stringify(body)}
+  var go = function(q){return fetch(DB+'/'+path+'.json'+q,h).then(function(r){
+    if(r.status===401||r.status===403)throw new Error('permission');
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  })};
+  if(method==='GET' && (path==='articles'||path==='quotes'||path==='authors'||path==='sections'||path==='meta/v'))
+    return go('');
+  return token().then(function(t){return go('?auth='+encodeURIComponent(t))});
+}
+function login(email, pass){
+  return post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{
+    c:'application/json',
+    b:JSON.stringify({email:email,password:pass,returnSecureToken:true})
+  }).then(function(d){
+    var u = {idToken:d.idToken,refreshToken:d.refreshToken,exp:Date.now()+(+d.expiresIn)*1000,uid:d.localId,email:d.email};
+    saveAu(u);
+    return resolveRole(u.uid).then(function(role){
+      if(!role){saveAu(null);throw new Error('Sizda admin huquqi yo‘q')}
+      ROLE=role;sv(ROLE_KEY,role);return role;
+    });
+  });
+}
+function resolveRole(uid){
+  if(uid===SUPER) return Promise.resolve('super');
+  return api('GET','adminUsers/'+uid).then(function(d){
+    if(d && d.role) return d.role;
+    return null;
+  }).catch(function(){return null});
+}
+function can(action){
+  var r = ROLE;
+  if(r==='super') return true;
+  if(action==='publish'||action==='sections'||action==='quotes'||action==='authors') return r==='manager';
+  if(action==='edit') return r==='manager'||r==='editor';
+  if(action==='review') return r==='manager'||r==='reviewer';
+  if(action==='users'||action==='audit'||action==='settings') return false;
+  return false;
+}
+function audit(action, target, detail){
+  if(!AU) return;
+  var id = uid();
+  var rec = {uid:AU.uid, action:action, target:target||'', detail:detail||'', ts:now()};
+  api('PUT','audit/'+id, rec).catch(function(){});
+}
+
+/* ========== DATA ========== */
+function loadAll(){
+  return Promise.all([
+    api('GET','articles'),
+    api('GET','drafts').catch(function(){return {}}),
+    api('GET','sections'),
+    api('GET','quotes'),
+    api('GET','authors'),
+    api('GET','meta/v').catch(function(){return 0})
+  ]).then(function(r){
+    DATA.articles = r[0]||{};
+    DATA.drafts = r[1]||{};
+    DATA.sections = r[2]||{};
+    DATA.quotes = r[3]||{};
+    DATA.authors = r[4]||{};
+    $('syncInfo').textContent = 'meta/v: '+(r[5]||'—');
+  });
+}
+function bumpMeta(){return api('PUT','meta/v', now())}
+function savePatch(p){return api('PATCH','',p).then(function(){return bumpMeta()})}
+
+/* ========== UI NAV ========== */
+var titles = {
+  dash:'Dashboard', arts:'Maqolalarni boshqarish', quotes:'Iqtiboslar', authors:'Mualliflar',
+  secs:'Bo‘limlar', drafts:'Qoralamalar', review:'Kontent tekshiruvi', media:'Media kutubxonasi',
+  users:'Foydalanuvchilar va rollar', audit:'Faoliyat tarixi', settings:'Sozlamalar'
+};
+document.getElementById('nav').addEventListener('click',function(e){
+  var b = e.target.closest('button[data-p]');
+  if(!b) return;
+  showPanel(b.dataset.p);
+});
+function showPanel(name){
+  curPanel = name;
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.dataset.p===name)});
+  $('pageTitle').textContent = titles[name]||name;
+  renderPanel(name);
+}
+function renderPanel(name){
+  var c = $('content');
+  c.innerHTML = '';
+  if(name==='dash') renderDash(c);
+  else if(name==='arts') renderArts(c);
+  else if(name==='quotes') renderQuotes(c);
+  else if(name==='authors') renderAuthors(c);
+  else if(name==='secs') renderSecs(c);
+  else if(name==='drafts') renderDrafts(c);
+  else if(name==='review') renderReview(c);
+  else if(name==='media') renderMedia(c);
+  else if(name==='users') renderUsers(c);
+  else if(name==='audit') renderAudit(c);
+  else if(name==='settings') renderSettings(c);
+}
+
+/* ========== DASHBOARD ========== */
+function renderDash(c){
+  var ac = Object.keys(DATA.articles).length;
+  var dc = Object.keys(DATA.drafts).length;
+  var sc = Object.keys(DATA.sections).length;
+  var qc = Object.keys(DATA.quotes).length;
+  var auc = Object.keys(DATA.authors).length;
+  c.innerHTML = '<div class="stats">'+
+    '<div class="stat"><div class="n">'+ac+'</div><div class="l">Nashr etilgan maqolalar</div></div>'+
+    '<div class="stat"><div class="n">'+dc+'</div><div class="l">Qoralamalar</div></div>'+
+    '<div class="stat"><div class="n">'+sc+'</div><div class="l">Bo‘limlar</div></div>'+
+    '<div class="stat"><div class="n">'+qc+'</div><div class="l">Iqtiboslar</div></div>'+
+    '<div class="stat"><div class="n">'+auc+'</div><div class="l">Mualliflar</div></div>'+
+  '</div>'+
+  '<div class="card"><div class="card-h"><h3>Tezkor amallar</h3></div>'+
+  '<div style="padding:18px;display:flex;gap:10px;flex-wrap:wrap">'+
+  (can('edit')?'<button class="btn btn-primary btn-sm" id="qaNew">+ Yangi maqola</button>':'')+
+  (can('sections')?'<button class="btn btn-ghost btn-sm" id="qaSec">+ Bo‘lim</button>':'')+
+  (can('quotes')?'<button class="btn btn-ghost btn-sm" id="qaQ">+ Iqtibos</button>':'')+
+  '</div></div>';
+  var n=$('qaNew'); if(n) n.onclick=function(){openEditor(null,'dr')};
+  var s=$('qaSec'); if(s) s.onclick=function(){showPanel('secs')};
+  var q=$('qaQ'); if(q) q.onclick=function(){showPanel('quotes')};
+}
+
+/* ========== ARTICLES ========== */
+function renderArts(c){
+  var list = Object.keys(DATA.articles).map(function(id){
+    var a=DATA.articles[id]; return {id:id,t:a.t||'',s:a.s||'',sid:a.sid||'',o:a.o||0,st:'pub'};
+  }).sort(function(x,y){return (x.o||0)-(y.o||0)});
+  var html = '<div class="card"><div class="card-h"><h3>Maqolalar ('+list.length+')</h3><div class="toolbar">'+
+    '<input id="artSearch" placeholder="Qidirish…">'+
+    (can('edit')?'<button class="btn btn-primary btn-sm" id="newArt">+ Yangi</button>':'')+
+    '</div></div><div style="overflow-x:auto"><table><thead><tr><th>Sarlavha</th><th>Bo‘lim</th><th>Holat</th><th></th></tr></thead><tbody id="artBody">';
+  list.forEach(function(a){
+    html += '<tr data-id="'+esc(a.id)+'"><td>'+esc(a.t)+'</td><td>'+esc(secName(a.sid))+'</td><td><span class="badge badge-pub">Nashr</span></td><td class="actions">'+
+      '<button data-act="edit">Tahrir</button>'+(can('publish')?'<button data-act="del">O‘chirish</button>':'')+'</td></tr>';
+  });
+  html += '</tbody></table></div></div>';
+  c.innerHTML = html || '<div class="empty">Maqolalar yo‘q</div>';
+  var nb=$('newArt'); if(nb) nb.onclick=function(){openEditor(null,'dr')};
+  var body=$('artBody');
+  if(body) body.onclick=function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn) return;
+    var id=btn.closest('tr').dataset.id;
+    if(btn.dataset.act==='edit') openEditor(id,'pub');
+    if(btn.dataset.act==='del') confirmDelArt(id,'pub');
+  };
+  var sr=$('artSearch');
+  if(sr) sr.oninput=function(){
+    var q=sr.value.toLowerCase();
+    body.querySelectorAll('tr').forEach(function(tr){
+      tr.style.display = tr.textContent.toLowerCase().indexOf(q)>=0?'':'none';
+    });
+  };
+}
+function secName(sid){
+  if(!sid) return '—';
+  var s=DATA.sections[sid]; return s?s.n:sid;
+}
+function secPath(id){
+  var a=[],g=0,SC=DATA.sections;
+  while(id&&SC[id]&&g++<12){a.unshift(SC[id].n);id=SC[id].p||''}
+  return a.join(' › ');
+}
+function confirmDelArt(id,st){
+  if(!confirm('Maqolani o‘chirishni tasdiqlaysizmi? Bu amalni qaytarib bo‘lmaydi.')) return;
+  var path = (st==='pub'?'articles/':'drafts/')+id;
+  var p={}; p[path]=null; p['meta/v']=now();
+  api('PATCH','',p).then(function(){
+    if(st==='pub') delete DATA.articles[id]; else delete DATA.drafts[id];
+    audit('delete_article',id,'');
+    toast('O‘chirildi'); showPanel(curPanel);
+  }).catch(function(e){toast('Xato: '+e.message)});
+}
+
+/* ========== EDITOR ========== */
+function openEditor(id, st){
+  editing = {id:id, st:st||'dr'};
+  var a = id ? (st==='pub'?DATA.articles[id]:DATA.drafts[id]) : null;
+  var c = $('content');
+  var secOpts = '<option value="">— Bo‘lim tanlang —</option>';
+  Object.keys(DATA.sections).sort(function(x,y){return (DATA.sections[x].o||0)-(DATA.sections[y].o||0)}).forEach(function(k){
+    var s=DATA.sections[k];
+    secOpts += '<option value="'+esc(k)+'"'+(a&&a.sid===k?' selected':'')+'>'+esc(s.n)+'</option>';
+  });
+  c.innerHTML =
+    '<div class="editor-wrap">'+
+      '<div class="ed-main">'+
+        '<input class="title" id="edTitle" placeholder="Maqola sarlavhasi" value="'+esc(a?a.t:'')+'">'+
+        '<input class="sub" id="edSub" placeholder="Qisqa tavsif / path" value="'+esc(a?a.s:'')+'">'+
+        '<div class="tb" id="edTb">'+
+          '<button type="button" data-cmd="bold" title="Qalin"><b>B</b></button>'+
+          '<button type="button" data-cmd="italic" title="Kursiv"><i>I</i></button>'+
+          '<button type="button" data-cmd="underline" title="Tagiga chizish"><u>U</u></button>'+
+          '<span class="sep"></span>'+
+          '<button type="button" data-cmd="formatBlock" data-val="h2" title="Sarlavha 2">H2</button>'+
+          '<button type="button" data-cmd="formatBlock" data-val="h3" title="Sarlavha 3">H3</button>'+
+          '<button type="button" data-cmd="formatBlock" data-val="p" title="Paragraf">P</button>'+
+          '<span class="sep"></span>'+
+          '<button type="button" data-cmd="insertUnorderedList" title="Ro‘yxat">•</button>'+
+          '<button type="button" data-cmd="insertOrderedList" title="Raqamli">1.</button>'+
+          '<button type="button" data-cmd="formatBlock" data-val="blockquote" title="Iqtibos">“</button>'+
+          '<span class="sep"></span>'+
+          '<button type="button" data-cmd="rtl" title="RTL (Arabcha)">RTL</button>'+
+          '<button type="button" id="edSrcBtn" title="HTML manba">HTML</button>'+
+        '</div>'+
+        '<div id="edBody" contenteditable="true" data-placeholder="Maqola matnini yozing…"></div>'+
+        '<textarea id="edSource" placeholder="HTML manba"></textarea>'+
+      '</div>'+
+      '<div class="ed-side">'+
+        '<div class="card">'+
+          '<label>Bo‘lim</label><select id="edSid">'+secOpts+'</select>'+
+          '<label>Tartib (o)</label><input id="edO" type="number" value="'+(a&&a.o!=null?a.o:10)+'">'+
+          '<button class="btn btn-primary" id="edSaveDraft">Qoralama sifatida saqlash</button>'+
+          (can('publish')?'<button class="btn btn-primary" id="edPublish" style="background:var(--ok)">Nashr etish</button>':'')+
+          '<button class="btn btn-ghost" id="edCancel">Bekor qilish</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  var body = $('edBody');
+  if(a && a.h) body.innerHTML = a.h;
+  // toolbar
+  $('edTb').onclick=function(e){
+    var b=e.target.closest('button[data-cmd]'); if(!b) return;
+    e.preventDefault();
+    if(b.dataset.cmd==='rtl'){
+      document.execCommand('styleWithCSS',false,true);
+      var sel=window.getSelection();
+      if(sel.rangeCount){var n=sel.anchorNode; while(n&&n.nodeType!==1)n=n.parentNode; if(n) n.setAttribute('dir','rtl');}
+      return;
+    }
+    if(b.dataset.val) document.execCommand(b.dataset.cmd,false,b.dataset.val);
+    else document.execCommand(b.dataset.cmd,false,null);
+    body.focus();
+  };
+  var srcMode=false;
+  $('edSrcBtn').onclick=function(){
+    srcMode=!srcMode;
+    if(srcMode){$('edSource').value=body.innerHTML;$('edSource').style.display='block';body.style.display='none'}
+    else{body.innerHTML=$('edSource').value;$('edSource').style.display='none';body.style.display='block'}
+  };
+  $('edCancel').onclick=function(){editing=null;showPanel(curPanel==='arts'||curPanel==='drafts'?curPanel:'arts')};
+  $('edSaveDraft').onclick=function(){saveArticle('dr')};
+  var pb=$('edPublish'); if(pb) pb.onclick=function(){saveArticle('pub')};
+}
+function cleanHtml(h){
+  // Basic sanitizer matching student app whitelist + allow img with src
+  var t=document.createElement('template'); t.innerHTML=h||'';
+  var BAD={SCRIPT:1,STYLE:1,IFRAME:1,OBJECT:1,EMBED:1,LINK:1,META:1,FORM:1,INPUT:1,BUTTON:1,TEXTAREA:1,SELECT:1,VIDEO:1,AUDIO:1,BASE:1,TEMPLATE:1,NOSCRIPT:1};
+  var OK={P:1,I:1,B:1,EM:1,STRONG:1,U:1,S:1,MARK:1,BR:1,CITE:1,H2:1,H3:1,H4:1,OL:1,UL:1,LI:1,DIV:1,SPAN:1,A:1,BLOCKQUOTE:1,SUP:1,SUB:1,SMALL:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,IMG:1};
+  var OKA={'class':1,lang:1,dir:1,start:1,href:1,target:1,rel:1,colspan:1,rowspan:1,src:1,alt:1,width:1,height:1};
+  (function walk(n){
+    Array.prototype.slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3) return;
+      if(c.nodeType!==1){n.removeChild(c);return}
+      var nm=c.nodeName.toUpperCase();
+      if(BAD[nm]){n.removeChild(c);return}
+      if(!OK[nm]){walk(c);while(c.firstChild)n.insertBefore(c.firstChild,c);n.removeChild(c);return}
+      Array.prototype.slice.call(c.attributes).forEach(function(a){
+        var k=a.name.toLowerCase();
+        if(!OKA[k] || /^on/i.test(k) || (k==='href'&&/^javascript:/i.test(a.value))) c.removeAttribute(a.name);
+      });
+      walk(c);
+    });
+  })(t.content);
+  return t.innerHTML;
+}
+function saveArticle(target){
+  var title = ($('edTitle').value||'').trim();
+  if(!title){toast('Sarlavha majburiy');return}
+  if(title.length>200){toast('Sarlavha juda uzun');return}
+  var sub = ($('edSub').value||'').trim();
+  var sid = $('edSid').value||'';
+  var o = +$('edO').value||10;
+  var srcMode = $('edSource').style.display!=='none';
+  var html = cleanHtml(srcMode ? $('edSource').value : $('edBody').innerHTML);
+  if(html.length>400000){toast('Matn juda uzun');return}
+  var id = editing.id || uid();
+  var rec = {t:title, s:sub||secPath(sid)||secName(sid)||'', h:html, o:o, sid:sid, u:now()};
+  var p = {};
+  if(target==='pub'){
+    p['articles/'+id] = rec;
+    if(editing.id && editing.st==='dr') p['drafts/'+editing.id] = null;
+    // version snapshot
+    p['versions/'+id+'/'+now()] = {t:title,s:rec.s,h:html,sid:sid,ts:now(),uid:AU.uid};
+  } else {
+    rec.status = 'draft';
+    p['drafts/'+id] = rec;
+  }
+  p['meta/v'] = now();
+  toast('Saqlanmoqda…');
+  api('PATCH','',p).then(function(){
+    if(target==='pub'){DATA.articles[id]=rec; if(editing.id&&editing.st==='dr') delete DATA.drafts[editing.id]}
+    else DATA.drafts[id]=rec;
+    audit(target==='pub'?'publish':'save_draft', id, title);
+    toast(target==='pub'?'Nashr etildi':'Qoralama saqlandi');
+    editing=null;
+    showPanel(target==='pub'?'arts':'drafts');
+  }).catch(function(e){toast('Xato: '+e.message)});
+}
+
+/* ========== DRAFTS ========== */
+function renderDrafts(c){
+  var list = Object.keys(DATA.drafts).map(function(id){
+    var a=DATA.drafts[id]; return {id:id,t:a.t||'',s:a.s||'',sid:a.sid||'',status:a.status||'draft'};
+  });
+  var html = '<div class="card"><div class="card-h"><h3>Qoralamalar ('+list.length+')</h3>'+
+    (can('edit')?'<button class="btn btn-primary btn-sm" id="newDr">+ Yangi</button>':'')+'</div>'+
+    '<div style="overflow-x:auto"><table><thead><tr><th>Sarlavha</th><th>Holat</th><th></th></tr></thead><tbody>';
+  list.forEach(function(a){
+    var bcls = a.status==='review'?'badge-rev':(a.status==='rejected'?'badge-rej':'badge-dr');
+    var blab = a.status==='review'?'Tekshiruvda':(a.status==='rejected'?'Rad etilgan':'Qoralama');
+    html += '<tr data-id="'+esc(a.id)+'"><td>'+esc(a.t)+'</td><td><span class="badge '+bcls+'">'+blab+'</span></td><td class="actions">'+
+      '<button data-act="edit">Tahrir</button>'+(can('publish')?'<button data-act="pub">Nashr</button>':'')+
+      '<button data-act="del">O‘chirish</button></td></tr>';
+  });
+  html += '</tbody></table></div></div>';
+  c.innerHTML = list.length?html:'<div class="empty">Qoralamalar yo‘q</div>';
+  var nb=$('newDr'); if(nb) nb.onclick=function(){openEditor(null,'dr')};
+  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn) return;
+    var id=btn.closest('tr').dataset.id;
+    if(btn.dataset.act==='edit') openEditor(id,'dr');
+    if(btn.dataset.act==='del') confirmDelArt(id,'dr');
+    if(btn.dataset.act==='pub'){
+      editing={id:id,st:'dr'};
+      // quick publish: load into editor then user confirms, or direct
+      var a=DATA.drafts[id];
+      if(!a) return;
+      var rec={t:a.t,s:secPath(a.sid||'')||a.s||'',h:a.h,o:a.o||10,sid:a.sid||'',u:now()};
+      var p={}; p['articles/'+id]=rec; p['drafts/'+id]=null; p['meta/v']=now();
+      p['versions/'+id+'/'+now()]={t:rec.t,s:rec.s,h:rec.h,sid:rec.sid,ts:now(),uid:AU.uid};
+      api('PATCH','',p).then(function(){
+        DATA.articles[id]=rec; delete DATA.drafts[id];
+        audit('publish',id,rec.t); toast('Nashr etildi'); showPanel('drafts');
+      }).catch(function(e){toast('Xato: '+e.message)});
+    }
+  });
+}
+
+/* ========== SECTIONS ========== */
+function renderSecs(c){
+  function kids(p){
+    return Object.keys(DATA.sections).filter(function(k){return (DATA.sections[k].p||'')===(p||'')})
+      .sort(function(x,y){return (DATA.sections[x].o||0)-(DATA.sections[y].o||0)});
+  }
+  function tree(p, depth){
+    var ks=kids(p); if(!ks.length) return '';
+    var h='<ul>';
+    ks.forEach(function(id){
+      var s=DATA.sections[id];
+      h+='<li><div class="row" data-id="'+esc(id)+'"><span class="nm">'+esc(s.n)+'</span>'+
+        '<span class="meta">o:'+(s.o||0)+'</span>'+
+        (can('sections')?'<span class="actions"><button data-act="ren">Nom</button><button data-act="add">+</button><button data-act="del">×</button></span>':'')+
+        '</div>'+tree(id,depth+1)+'</li>';
+    });
+    return h+'</ul>';
+  }
+  c.innerHTML = '<div class="card"><div class="card-h"><h3>Bo‘limlar daraxti</h3>'+
+    (can('sections')?'<button class="btn btn-primary btn-sm" id="addRoot">+ Asosiy bo‘lim</button>':'')+
+    '</div><div class="tree" style="padding:14px">'+tree('',0)+'</div></div>';
+  var ar=$('addRoot');
+  if(ar) ar.onclick=function(){
+    var n=prompt('Yangi asosiy bo‘lim nomi:');
+    if(!n||!n.trim()) return;
+    n=n.trim().slice(0,60);
+    var id='x-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||uid();
+    var maxO=0; kids('').forEach(function(k){maxO=Math.max(maxO,DATA.sections[k].o||0)});
+    var p={}; p['sections/'+id]={n:n,p:'',o:maxO+10};
+    p['meta/v']=now();
+    api('PATCH','',p).then(function(){DATA.sections[id]={n:n,p:'',o:maxO+10};audit('add_section',id,n);toast('Qo‘shildi');showPanel('secs')})
+      .catch(function(e){toast('Xato: '+e.message)});
+  };
+  c.querySelector('.tree').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn) return;
+    var id=btn.closest('.row').dataset.id;
+    var s=DATA.sections[id];
+    if(btn.dataset.act==='ren'){
+      var n=prompt('Yangi nom:',s.n); if(!n||!n.trim()) return;
+      n=n.trim().slice(0,60);
+      var p={}; p['sections/'+id+'/n']=n; p['meta/v']=now();
+      api('PATCH','',p).then(function(){DATA.sections[id].n=n;audit('rename_section',id,n);toast('Yangilandi');showPanel('secs')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+    if(btn.dataset.act==='add'){
+      var n=prompt('Ichki bo‘lim nomi:'); if(!n||!n.trim()) return;
+      n=n.trim().slice(0,60);
+      var nid=uid();
+      var maxO=0; kids(id).forEach(function(k){maxO=Math.max(maxO,DATA.sections[k].o||0)});
+      var p={}; p['sections/'+nid]={n:n,p:id,o:maxO+10}; p['meta/v']=now();
+      api('PATCH','',p).then(function(){DATA.sections[nid]={n:n,p:id,o:maxO+10};audit('add_section',nid,n);toast('Qo‘shildi');showPanel('secs')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+    if(btn.dataset.act==='del'){
+      var hasKids=kids(id).length>0;
+      var hasArts=Object.keys(DATA.articles).some(function(k){return DATA.articles[k].sid===id})||
+                  Object.keys(DATA.drafts).some(function(k){return DATA.drafts[k].sid===id});
+      if(hasKids||hasArts){toast('Bo‘lim bo‘sh emas — avval ichidagilarni ko‘chiring yoki o‘chiring');return}
+      if(!confirm('"'+s.n+'" bo‘limini o‘chirish?')) return;
+      var p={}; p['sections/'+id]=null; p['meta/v']=now();
+      api('PATCH','',p).then(function(){delete DATA.sections[id];audit('delete_section',id,s.n);toast('O‘chirildi');showPanel('secs')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+  });
+}
+
+/* ========== QUOTES ========== */
+function renderQuotes(c){
+  var list=Object.keys(DATA.quotes).map(function(id){var q=DATA.quotes[id];return{id:id,t:q.t||'',a:q.a||'',o:q.o||0}}).sort(function(x,y){return(y.o||0)-(x.o||0)});
+  var html='<div class="card"><div class="card-h"><h3>Iqtiboslar ('+list.length+')</h3>'+
+    (can('quotes')?'<button class="btn btn-primary btn-sm" id="newQ">+ Yangi</button>':'')+'</div>'+
+    '<div style="overflow-x:auto"><table><thead><tr><th>Matn</th><th>Muallif</th><th></th></tr></thead><tbody>';
+  list.forEach(function(q){
+    html+='<tr data-id="'+esc(q.id)+'"><td style="max-width:420px">'+esc(q.t.slice(0,180))+(q.t.length>180?'…':'')+'</td><td>'+esc(q.a)+'</td><td class="actions">'+
+      (can('quotes')?'<button data-act="edit">Tahrir</button><button data-act="del">O‘chirish</button>':'')+'</td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  c.innerHTML=list.length?html:'<div class="empty">Iqtiboslar yo‘q</div>';
+  var nq=$('newQ');
+  if(nq) nq.onclick=function(){
+    var t=prompt('Iqtibos matni:'); if(!t||!t.trim()) return;
+    var a=prompt('Muallif (ixtiyoriy):')||'';
+    var id=uid(); var maxO=0; Object.keys(DATA.quotes).forEach(function(k){maxO=Math.max(maxO,DATA.quotes[k].o||0)});
+    var rec={t:t.trim().slice(0,1500),a:a.trim().slice(0,200),o:maxO+10};
+    var p={}; p['quotes/'+id]=rec; p['meta/v']=now();
+    api('PATCH','',p).then(function(){DATA.quotes[id]=rec;audit('add_quote',id,'');toast('Qo‘shildi');showPanel('quotes')})
+      .catch(function(e){toast('Xato: '+e.message)});
+  };
+  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn) return;
+    var id=btn.closest('tr').dataset.id; var q=DATA.quotes[id];
+    if(btn.dataset.act==='edit'){
+      var t=prompt('Iqtibos matni:',q.t); if(t==null) return;
+      var a=prompt('Muallif:',q.a||''); if(a==null) return;
+      var p={}; p['quotes/'+id+'/t']=t.trim().slice(0,1500); p['quotes/'+id+'/a']=(a||'').trim().slice(0,200); p['meta/v']=now();
+      api('PATCH','',p).then(function(){DATA.quotes[id].t=t.trim();DATA.quotes[id].a=(a||'').trim();audit('edit_quote',id,'');toast('Yangilandi');showPanel('quotes')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+    if(btn.dataset.act==='del'){
+      if(!confirm('Iqtibosni o‘chirish?')) return;
+      var p={}; p['quotes/'+id]=null; p['meta/v']=now();
+      api('PATCH','',p).then(function(){delete DATA.quotes[id];audit('delete_quote',id,'');toast('O‘chirildi');showPanel('quotes')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+  });
+}
+
+/* ========== AUTHORS ========== */
+function renderAuthors(c){
+  var list=Object.keys(DATA.authors).map(function(id){var a=DATA.authors[id];return{id:id,n:a.n||'',o:a.o||0,p:a.p||''}});
+  var html='<div class="card"><div class="card-h"><h3>Mualliflar ('+list.length+')</h3>'+
+    (can('quotes')?'<button class="btn btn-primary btn-sm" id="newAu">+ Yangi</button>':'')+'</div>'+
+    '<div style="overflow-x:auto"><table><thead><tr><th>Ism</th><th></th></tr></thead><tbody>';
+  list.forEach(function(a){
+    html+='<tr data-id="'+esc(a.id)+'"><td>'+esc(a.n)+'</td><td class="actions">'+
+      (can('quotes')?'<button data-act="edit">Tahrir</button><button data-act="del">O‘chirish</button>':'')+'</td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  c.innerHTML=list.length?html:'<div class="empty">Mualliflar yo‘q</div>';
+  var na=$('newAu');
+  if(na) na.onclick=function(){
+    var n=prompt('Muallif ismi:'); if(!n||!n.trim()) return;
+    var id=uid();
+    var rec={n:n.trim().slice(0,100),o:10};
+    var p={}; p['authors/'+id]=rec;
+    api('PATCH','',p).then(function(){DATA.authors[id]=rec;audit('add_author',id,n);toast('Qo‘shildi');showPanel('authors')})
+      .catch(function(e){toast('Xato: '+e.message)});
+  };
+  c.querySelector('tbody')&&c.querySelector('tbody').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn) return;
+    var id=btn.closest('tr').dataset.id; var a=DATA.authors[id];
+    if(btn.dataset.act==='edit'){
+      var n=prompt('Ism:',a.n); if(!n||!n.trim()) return;
+      var p={}; p['authors/'+id+'/n']=n.trim().slice(0,100);
+      api('PATCH','',p).then(function(){DATA.authors[id].n=n.trim();audit('edit_author',id,n);toast('Yangilandi');showPanel('authors')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+    if(btn.dataset.act==='del'){
+      if(!confirm('Muallifni o‘chirish?')) return;
+      var p={}; p['authors/'+id]=null;
+      api('PATCH','',p).then(function(){delete DATA.authors[id];audit('delete_author',id,a.n);toast('O‘chirildi');showPanel('authors')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+  });
+}
+
+/* ========== REVIEW ========== */
+function renderReview(c){
+  var list=Object.keys(DATA.drafts).filter(function(id){return (DATA.drafts[id].status||'')==='review'})
+    .map(function(id){var a=DATA.drafts[id];return{id:id,t:a.t||'',s:a.s||''}});
+  if(!can('review')){c.innerHTML='<div class="empty">Sizda tekshiruv huquqi yo‘q</div>';return}
+  var html='<div class="card"><div class="card-h"><h3>Tekshiruv kutayotganlar ('+list.length+')</h3></div>';
+  if(!list.length){html+='<div class="empty">Hozircha yo‘q</div></div>';c.innerHTML=html;return}
+  html+='<div style="overflow-x:auto"><table><thead><tr><th>Sarlavha</th><th></th></tr></thead><tbody>';
+  list.forEach(function(a){
+    html+='<tr data-id="'+esc(a.id)+'"><td>'+esc(a.t)+'</td><td class="actions">'+
+      '<button data-act="ok">Tasdiqlash</button><button data-act="no">Rad etish</button><button data-act="view">Ko‘rish</button></td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  c.innerHTML=html;
+  c.querySelector('tbody').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn) return;
+    var id=btn.closest('tr').dataset.id; var a=DATA.drafts[id];
+    if(btn.dataset.act==='view') openEditor(id,'dr');
+    if(btn.dataset.act==='ok'){
+      var rec={t:a.t,s:secPath(a.sid||'')||a.s||'',h:a.h,o:a.o||10,sid:a.sid||'',u:now()};
+      var p={}; p['articles/'+id]=rec; p['drafts/'+id]=null; p['meta/v']=now();
+      api('PATCH','',p).then(function(){DATA.articles[id]=rec;delete DATA.drafts[id];audit('approve',id,a.t);toast('Tasdiqlandi va nashr etildi');showPanel('review')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+    if(btn.dataset.act==='no'){
+      var reason=prompt('Rad etish sababi:')||'';
+      var p={}; p['drafts/'+id+'/status']='rejected'; p['drafts/'+id+'/rejectReason']=reason.slice(0,500);
+      api('PATCH','',p).then(function(){DATA.drafts[id].status='rejected';audit('reject',id,reason);toast('Rad etildi');showPanel('review')})
+        .catch(function(e){toast('Xato: '+e.message)});
+    }
+  });
+}
+
+/* ========== MEDIA (basic) ========== */
+function renderMedia(c){
+  c.innerHTML='<div class="card"><div class="card-h"><h3>Media kutubxonasi</h3></div>'+
+    '<div style="padding:24px">'+
+    '<p style="color:var(--muted);margin-bottom:16px">Hozircha rasmlar maqola HTML ichida URL orqali qo‘llanadi. '+
+    'Firebase Storage ulash uchun Firebase Console → Storage ni yoqing va qoidalarni sozlang.</p>'+
+    '<p style="margin-bottom:12px"><strong>Tavsiya etilgan ish tartibi:</strong></p>'+
+    '<ol style="padding-left:20px;color:var(--muted);line-height:1.8">'+
+    '<li>Rasmni ishonchli CDN yoki Firebase Storage ga yuklang</li>'+
+    '<li>Maqola tahririda HTML rejimiga o‘ting</li>'+
+    '<li><code>&lt;img src="https://..." alt="..."&gt;</code> qo‘shing</li>'+
+    '</ol>'+
+    '<p style="margin-top:18px;color:var(--muted);font-size:.9rem">Keyingi versiyada to‘g‘ridan-to‘g‘ri yuklash interfeysi qo‘shiladi.</p>'+
+    '</div></div>';
+}
+
+/* ========== USERS ========== */
+function renderUsers(c){
+  if(ROLE!=='super'){c.innerHTML='<div class="empty">Faqat Super Admin ko‘ra oladi</div>';return}
+  api('GET','adminUsers').then(function(d){
+    DATA.adminUsers=d||{};
+    var list=Object.keys(DATA.adminUsers).map(function(uid){var u=DATA.adminUsers[uid];return{uid:uid,role:u.role,name:u.name||'',email:u.email||''}});
+    var html='<div class="card"><div class="card-h"><h3>Administratorlar</h3>'+
+      '<button class="btn btn-primary btn-sm" id="addAdm">+ Qo‘shish</button></div>'+
+      '<div style="overflow-x:auto"><table><thead><tr><th>UID / Email</th><th>Ism</th><th>Rol</th><th></th></tr></thead><tbody>';
+    // always show super
+    html+='<tr><td>'+SUPER+' <span class="badge badge-pub">asosi y</span></td><td>Super Admin (hardcoded)</td><td>super</td><td></td></tr>';
+    list.forEach(function(u){
+      html+='<tr data-uid="'+esc(u.uid)+'"><td>'+esc(u.email||u.uid)+'</td><td>'+esc(u.name)+'</td><td>'+esc(u.role)+'</td><td class="actions">'+
+        '<button data-act="role">Rol</button><button data-act="del">O‘chirish</button></td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+    html+='<p style="margin-top:14px;color:var(--muted);font-size:.85rem">Yangi admin qo‘shish uchun avval Firebase Authentication da foydalanuvchi yarating, keyin shu yerda UID ni kiriting.</p>';
+    c.innerHTML=html;
+    $('addAdm').onclick=function(){
+      var uid=prompt('Foydalanuvchi UID (Firebase Auth):'); if(!uid||!uid.trim()) return;
+      var name=prompt('Ism:')||'';
+      var email=prompt('Email:')||'';
+      var role=prompt('Rol (super|manager|editor|reviewer):','editor');
+      if(['super','manager','editor','reviewer'].indexOf(role)<0){toast('Noto‘g‘ri rol');return}
+      var rec={role:role,name:name.trim().slice(0,100),email:email.trim().slice(0,120),created:now()};
+      api('PUT','adminUsers/'+uid.trim(),rec).then(function(){
+        DATA.adminUsers[uid.trim()]=rec;audit('add_admin',uid,role);toast('Qo‘shildi');showPanel('users');
+      }).catch(function(e){toast('Xato: '+e.message)});
+    };
+    c.querySelector('tbody').addEventListener('click',function(e){
+      var btn=e.target.closest('button[data-act]'); if(!btn) return;
+      var uid=btn.closest('tr').dataset.uid;
+      if(btn.dataset.act==='role'){
+        var role=prompt('Yangi rol (super|manager|editor|reviewer):',DATA.adminUsers[uid].role);
+        if(['super','manager','editor','reviewer'].indexOf(role)<0) return;
+        api('PUT','adminUsers/'+uid+'/role',JSON.stringify(role)).catch(function(){});
+        // better:
+        var rec=Object.assign({},DATA.adminUsers[uid],{role:role});
+        api('PUT','adminUsers/'+uid,rec).then(function(){DATA.adminUsers[uid].role=role;audit('change_role',uid,role);toast('Yangilandi');showPanel('users')})
+          .catch(function(e){toast('Xato: '+e.message)});
+      }
+      if(btn.dataset.act==='del'){
+        if(!confirm('Admin huquqini olib tashlash?')) return;
+        api('PUT','adminUsers/'+uid,null).then(function(){delete DATA.adminUsers[uid];audit('remove_admin',uid,'');toast('Olib tashlandi');showPanel('users')})
+          .catch(function(e){toast('Xato: '+e.message)});
+      }
+    });
+  }).catch(function(e){c.innerHTML='<div class="empty">Yuklab bo‘lmadi: '+esc(e.message)+'</div>'});
+}
+
+/* ========== AUDIT ========== */
+function renderAudit(c){
+  if(ROLE!=='super'){c.innerHTML='<div class="empty">Faqat Super Admin</div>';return}
+  api('GET','audit').then(function(d){
+    var list=Object.keys(d||{}).map(function(id){var x=d[id];return{id:id,uid:x.uid,action:x.action,target:x.target||'',detail:x.detail||'',ts:x.ts||0}})
+      .sort(function(a,b){return b.ts-a.ts}).slice(0,200);
+    var html='<div class="card"><div class="card-h"><h3>Faoliyat tarixi (so‘nggi 200)</h3></div>'+
+      '<div style="overflow-x:auto"><table><thead><tr><th>Vaqt</th><th>UID</th><th>Amal</th><th>Maqsad</th><th>Izoh</th></tr></thead><tbody>';
+    list.forEach(function(x){
+      var dt=new Date(x.ts).toLocaleString('uz');
+      html+='<tr><td style="white-space:nowrap">'+esc(dt)+'</td><td style="font-size:.8rem">'+esc(x.uid.slice(0,12))+'…</td><td>'+esc(x.action)+'</td><td>'+esc(x.target)+'</td><td>'+esc(x.detail)+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+    c.innerHTML=list.length?html:'<div class="empty">Hali yozuvlar yo‘q</div>';
+  }).catch(function(e){c.innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
+}
+
+/* ========== SETTINGS ========== */
+function renderSettings(c){
+  c.innerHTML='<div class="card"><div class="card-h"><h3>Sozlamalar</h3></div><div style="padding:20px">'+
+    '<p style="margin-bottom:12px"><strong>Firebase loyihasi:</strong> tibbul-qulub</p>'+
+    '<p style="margin-bottom:12px"><strong>Sizning UID:</strong> <code style="font-size:.85rem">'+esc(AU?AU.uid:'')+'</code></p>'+
+    '<p style="margin-bottom:12px"><strong>Rol:</strong> '+esc(ROLE)+'</p>'+
+    '<p style="color:var(--muted);font-size:.9rem;margin-top:20px">Talaba interfeysi o‘zgartirilmagan. Admin panel alohida <code>admin.html</code> faylida ishlaydi.</p>'+
+    '<p style="color:var(--muted);font-size:.9rem;margin-top:8px">Eski 10 soniyalik tahrir usuli olib tashlanadi (index.html yangilanadi).</p>'+
+    '</div></div>';
+}
+
+/* ========== BOOT ========== */
+function showApp(){
+  $('loginScreen').style.display='none';
+  $('app').classList.add('on');
+  $('userName').textContent = AU.email || AU.uid.slice(0,12);
+  $('userRole').textContent = ROLE;
+  // hide nav items by role
+  document.querySelectorAll('#nav button').forEach(function(b){
+    var p=b.dataset.p;
+    if(p==='users'||p==='audit') b.style.display = ROLE==='super'?'':'none';
+    if(p==='settings') b.style.display = (ROLE==='super'||ROLE==='manager')?'':'none';
+  });
+  loadAll().then(function(){showPanel('dash')}).catch(function(e){toast('Ma’lumot yuklanmadi: '+e.message);showPanel('dash')});
+}
+$('lgBtn').onclick=function(){
+  var email=$('lgEmail').value.trim(), pass=$('lgPass').value;
+  if(!email||!pass){$('lgErr').textContent='Email va parol kiriting';return}
+  $('lgBtn').disabled=true; $('lgErr').textContent='';
+  login(email,pass).then(function(){showApp()}).catch(function(e){
+    $('lgErr').textContent=e.message==='login'||e.message.indexOf('INVALID')>=0?'Email yoki parol noto‘g‘ri':e.message;
+  }).then(function(){$('lgBtn').disabled=false});
+};
+$('lgPass').onkeydown=function(e){if(e.key==='Enter')$('lgBtn').click()};
+$('logoutBtn').onclick=function(){saveAu(null);ROLE=null;location.reload()};
+
+// restore session
+(function(){
+  var a=ld(AUTH_KEY,null);
+  if(!a||!a.idToken) return;
+  AU=a;
+  resolveRole(a.uid).then(function(role){
+    if(!role){saveAu(null);return}
+    ROLE=role; showApp();
+  }).catch(function(){saveAu(null)});
+})();
+})();
+</script>
+</body>
+</html>

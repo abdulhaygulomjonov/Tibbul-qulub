@@ -731,7 +731,7 @@ $('qpGo').onclick=function(){
  msg('Kirilmoqda…');
  post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{c:'application/json',b:JSON.stringify({email:$('qpEm').value.trim(),password:$('qpPw').value,returnSecureToken:true})}).then(function(d){
   if(d.error){msg('Email yoki parol noto‘g‘ri');return}
-  $('qpPw').value='';msg('');$('lgM').hidden=true;saveAu({idToken:d.idToken,refreshToken:d.refreshToken,exp:Date.now()+(+d.expiresIn)*1000});setMode(true);ts('Tahrir rejimi yoqildi')}).catch(function(){msg('Internet yo‘q')})};
+  $('qpPw').value='';msg('');$('lgM').hidden=true;saveAu({idToken:d.idToken,refreshToken:d.refreshToken,exp:Date.now()+(+d.expiresIn)*1000});/* setMode removed */ ts('Tizimga kirdingiz (admin.html dan foydalaning)')}).catch(function(){msg('Internet yo‘q')})};
 $('qpSv').onclick=function(){
  var t=$('qpT').value.trim(),a=$('qpA').value.trim();if(!t){msg('Matn yozing');return}
  msg('Saqlanmoqda…');var ex=a&&!aut(a);
@@ -909,7 +909,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('arM').h
 var EK='tq-edit',snap='';
 function shown(i){return !$(i).hidden}
 function lock(){document.body.style.overflow=(shown('qpPg')||shown('mlO')||shown('arM')||shown('srM')||shown('stM'))?'hidden':''}
-function setMode(on){EM=!!(on&&AU);sv(EK,EM);document.body.classList.toggle('edit',EM);show(g,n);if(!EM){shHide();$('qeM').hidden=true}mlPaint();pg()}
+function setMode(on){/* disabled — use admin.html */EM=false;document.body.classList.remove("edit")}
 function shHide(){$('shM').hidden=true}
 function sheet(title,items){
  var B=$('shB');B.textContent='';if(title)B.appendChild(el('div','sh-t',title));
@@ -936,14 +936,8 @@ function delSec(id){withData(function(){var s=SC[id];if(!s)return;if(kids(id).le
  ask('«'+s.n+'» o‘chirilsinmi?','O‘chirish',function(){var p={};p['sections/'+id]=null;save(p,'O‘chirildi')})})}
 function quoteForm(q){resetF();msg('');if(q){edit=q.id;$('qpT').value=q.t;$('qpA').value=q.a;$('qpSv').textContent='Saqlash'}$('qeM').hidden=false}
 $('qeX').onclick=$('qpCn').onclick=function(){resetF();$('qeM').hidden=true};
-(function(){var B=document.querySelector('.qtop'),t=null,fired=false,x0=0,y0=0;
-function stop(){clearTimeout(t);t=null}
-B.addEventListener('pointerdown',function(e){fired=false;x0=e.clientX;y0=e.clientY;stop();t=setTimeout(function(){t=null;fired=true;
- if(!AU){msg('');$('lgM').hidden=false;return}setMode(!EM);ts(EM?'Tahrir rejimi yoqildi':'Tahrir rejimi o‘chirildi')},10000)});
-['pointerup','pointercancel','pointerleave'].forEach(function(n){B.addEventListener(n,stop)});
-B.addEventListener('pointermove',function(e){if(t&&(Math.abs(e.clientX-x0)>14||Math.abs(e.clientY-y0)>14))stop()});
-B.addEventListener('contextmenu',function(e){e.preventDefault()});
-B.addEventListener('click',function(e){if(fired){fired=false;e.stopImmediatePropagation();e.preventDefault()}},true)})();
+/* 10s edit gesture removed — Admin Panel: admin.html */
+
 /* ---- matn muharriri ---- */
 var ED=$('arC'),CL={'#010001':'r','#010002':'g','#010003':'b','#010004':'o','#010005':'p'};
 function blk(){var s=getSelection();if(!s.rangeCount)return null;var n=s.anchorNode;if(n&&n.nodeType===3)n=n.parentNode;if(!n||!ED.contains(n))return null;n=n.closest('p,div,li,h3,h4,cite,blockquote');return n&&n!==ED&&ED.contains(n)?n:null}
@@ -1020,7 +1014,7 @@ xDraw();
 var c0=ld(ART_K,null);if(c0&&c0.strs)applyArt(c0.strs);
 if(ON){checkArt();document.addEventListener('visibilitychange',function(){if(!document.hidden)asoon()});setInterval(checkArt,300000);try{var es=new EventSource(DB+'/meta/v.json');es.addEventListener('put',asoon)}catch(e){}}
 $('qp').hidden=false;
-if(AU&&ld(EK,false))setMode(true);else ui();mq();var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;mq()}});
+/* edit mode disabled — use admin.html */ ui();mq();var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;mq()}});
 if(ON){load();stream()}else console.warn('Iqtiboslar paneli: FB sozlamasi bo‘sh, demo rejim.');
 })();
 </script>

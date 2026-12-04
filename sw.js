@@ -1,4 +1,4 @@
-var C='tq-v1',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+var C='tq-v2',F=['./','index.html','admin.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}))});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
 /* avval tarmoq, internet bo'lmasa kesh. Firebase so'rovlari keshlanmaydi. */
